@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Karen Danielle · Painel de Resultados</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef;--bg2:#ede9e2;--card:#ffffff;--border:#e2ddd5;
+  --ink:#1a1714;--ink2:#5c5650;--ink3:#9e988f;
+  --gold:#c8973a;--gold-light:#f7edda;
+  --blue:#2563eb;--blue-light:#dbeafe;
+  --green:#16a34a;--green-light:#dcfce7;
+  --red:#dc2626;--red-light:#fee2e2;
+  --orange:#ea580c;--orange-light:#ffedd5;
+  --sidebar-w:220px;--topbar-h:60px;--bottomnav-h:64px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-size:14px;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--ink);display:flex;flex-direction:column;z-index:50;}
+.sidebar-logo{padding:28px 24px 24px;border-bottom:1px solid rgba(255,255,255,.07);}
+.sidebar-logo .brand{font-size:1rem;font-weight:800;color:#fff;}
+.sidebar-logo .brand span{color:var(--gold);}
+.sidebar-logo .sub{font-size:.65rem;color:rgba(255,255,255,.3);margin-top:3px;letter-spacing:.06em;text-transform:uppercase;}
+.sidebar-nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;}
+.nav-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);padding:12px 12px 6px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:rgba(255,255,255,.5);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Outfit',sans-serif;}
+.nav-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);}
+.nav-item.active{background:var(--gold);color:var(--ink);font-weight:700;}
+.nav-item .icon{font-size:1rem;width:20px;text-align:center;}
+.sidebar-bottom{padding:16px 12px 24px;border-top:1px solid rgba(255,255,255,.07);}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);min-height:100vh;}
+
+/* TOPBAR */
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;height:var(--topbar-h);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;gap:12px;}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0;}
+.page-title{font-size:.95rem;font-weight:700;white-space:nowrap;}
+.live-badge{display:flex;align-items:center;gap:5px;background:var(--green-light);color:var(--green);border-radius:20px;padding:4px 10px;font-size:.68rem;font-weight:700;white-space:nowrap;}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+/* TABS */
+.tabs{display:flex;gap:3px;background:var(--bg2);border-radius:10px;padding:3px;}
+.tab{padding:5px 12px;border-radius:7px;border:none;background:transparent;color:var(--ink3);font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.tab.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;}
+.btn-primary{background:var(--ink);color:#fff;}.btn-primary:hover{background:#333;}
+.btn-ghost{background:transparent;color:var(--ink2);border:1px solid var(--border);}.btn-ghost:hover{background:var(--bg);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-sm{padding:6px 10px;font-size:.72rem;}
+
+/* CONTENT */
+.content{padding:20px 24px;display:flex;flex-direction:column;gap:20px;}
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px;}
+.section-title{font-size:.95rem;font-weight:700;}
+.section-sub{font-size:.72rem;color:var(--ink3);margin-top:2px;}
+
+/* TODAY STRIP */
+.today-strip{background:linear-gradient(135deg,var(--ink) 0%,#2d2926 100%);border-radius:14px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:14px;}
+.today-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.today-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px;}
+.today-date{font-size:.95rem;font-weight:700;color:var(--gold);}
+.today-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.today-stat{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 6px;text-align:center;}
+.today-stat-val{font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:2px;}
+.today-stat-lbl{font-size:.58rem;color:rgba(255,255,255,.4);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;}
+.kpi-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px);}
+.kpi-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:12px;}
+.kpi-label{font-size:.65rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.kpi-value{font-size:1.4rem;font-weight:800;line-height:1;margin-bottom:7px;}
+.kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:20px;}
+.delta-up{background:var(--green-light);color:var(--green);}
+.delta-down{background:var(--red-light);color:var(--red);}
+.delta-neutral{background:var(--bg2);color:var(--ink3);}
+
+/* CHARTS */
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:14px;}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow);}
+.chart-legend{display:flex;gap:14px;margin-bottom:12px;}
+.chart-legend-item{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--ink2);}
+.leg-dot{width:8px;height:8px;border-radius:2px;}
+.bar-row-wrap{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:8px;overflow-x:auto;padding-bottom:4px;}
+.daily-bar-group{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:26px;}
+.daily-bars{display:flex;gap:2px;align-items:flex-end;}
+.d-bar{width:10px;border-radius:3px 3px 0 0;cursor:pointer;transition:opacity .15s;}
+.d-bar:hover{opacity:.7;}
+.d-bar-invest{background:var(--blue);}
+.d-bar-leads{background:var(--gold);}
+.d-label{font-size:.56rem;color:var(--ink3);}
+
+/* FUNNEL */
+.funnel-steps{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
+.f-step{display:flex;flex-direction:column;gap:4px;}
+.f-header{display:flex;justify-content:space-between;align-items:center;}
+.f-name{font-size:.73rem;color:var(--ink2);font-weight:500;}
+.f-pct{font-size:.68rem;color:var(--ink3);}
+.f-track{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;}
+.f-fill{height:100%;border-radius:10px;transition:width 1s ease;}
+.f-count{font-size:.83rem;font-weight:700;}
+
+/* TIPO */
+.tipo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.tipo-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);}
+.tipo-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:700;}
+.badge-fixo{background:var(--blue-light);color:var(--blue);}
+.badge-lanc{background:var(--gold-light);color:var(--gold);}
+.tipo-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
+.tipo-stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center;}
+.tipo-stat-val{font-size:1.05rem;font-weight:800;margin-bottom:2px;}
+.tipo-stat-lbl{font-size:.62rem;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+
+/* TABLES */
+.table-card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;}
+th{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding:10px 14px;text-align:left;background:var(--bg);border-bottom:1px solid var(--border);}
+td{padding:10px 14px;font-size:.78rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--bg);}
+.perf-bar{display:flex;align-items:center;gap:6px;}
+.perf-track{flex:1;height:4px;background:var(--bg2);border-radius:10px;min-width:40px;}
+.perf-fill{height:100%;border-radius:10px;}
+
+/* TAGS */
+.tag{display:inline-flex;padding:3px 8px;border-radius:20px;font-size:.62rem;font-weight:700;}
+.tag-fixo{background:var(--blue-light);color:var(--blue);}
+.tag-lanc{background:var(--gold-light);color:var(--gold);}
+.tag-ativo{background:var(--green-light);color:var(--green);}
+.tag-pausado{background:var(--bg2);color:var(--ink3);}
+.tag-otimizar{background:var(--orange-light);color:var(--orange);}
+
+/* LEADS */
+.lead-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.filter-btn{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.status-select{background:transparent;border:none;font-family:'Outfit',sans-serif;font-size:.75rem;cursor:pointer;color:var(--ink);outline:none;}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--border);border-radius:14px;padding:28px 20px;text-align:center;background:var(--card);cursor:pointer;transition:all .2s;}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--gold);background:var(--gold-light);}
+.upload-icon{font-size:2rem;margin-bottom:8px;}
+.upload-title{font-size:.88rem;font-weight:700;margin-bottom:4px;}
+.upload-sub{font-size:.72rem;color:var(--ink3);}
+.upload-format{margin-top:12px;background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.68rem;color:var(--ink2);text-align:left;font-family:monospace;line-height:1.6;}
+#csv-input{display:none;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,23,20,.65);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:16px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--card);border-radius:18px;padding:28px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.modal-title{font-size:1.05rem;font-weight:800;margin-bottom:4px;}
+.modal-sub{font-size:.75rem;color:var(--ink3);margin-bottom:20px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+.form-group label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:5px;}
+.form-group input,.form-group select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--ink);padding:10px 11px;font-family:'Outfit',sans-serif;font-size:.83rem;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+
+/* PAGE PANELS */
+.page-panel{display:none;}
+.page-panel.active{display:contents;}
+
+/* MOBILE LEAD CARDS */
+.lead-cards{display:none;flex-direction:column;gap:10px;}
+.lead-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);}
+.lead-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.lead-card-name{font-size:.88rem;font-weight:700;}
+.lead-card-row{display:flex;gap:8px;font-size:.72rem;color:var(--ink3);margin-bottom:4px;align-items:center;flex-wrap:wrap;}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+
+/* CPL SEMAPHORE */
+.cpl-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:700;}
+.cpl-green{background:var(--green-light);color:var(--green);}
+.cpl-yellow{background:#fef9c3;color:#ca8a04;}
+.cpl-red{background:var(--red-light);color:var(--red);}
+.cpl-dot{width:8px;height:8px;border-radius:50%;}
+.cpl-green .cpl-dot{background:var(--green);}
+.cpl-yellow .cpl-dot{background:#ca8a04;}
+.cpl-red .cpl-dot{background:var(--red);}
+
+/* SUMMARY TEXT */
+.summary-card{background:linear-gradient(135deg,#1a1714 0%,#2d2926 100%);border-radius:14px;padding:18px 22px;color:#fff;}
+.summary-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;}
+.summary-text{font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.6;}
+
+/* ══ TABLET ══ */
+@media(max-width:1024px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr);}
+  .charts-row{grid-template-columns:1fr;}
+  .tipo-grid{grid-template-columns:1fr;}
+}
+
+/* ══ MOBILE ══ */
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .main{margin-left:0;padding-bottom:var(--bottomnav-h);}
+  .topbar{padding:0 14px;height:52px;}
+  .live-badge{display:none;}
+  .topbar-right .btn:not(.btn-tab-only){display:none;}
+  #month-tabs .tab{padding:5px 8px;font-size:.68rem;}
+  .content{padding:12px 14px;gap:14px;}
+
+  /* Today */
+  .today-strip{padding:16px;}
+  .today-stats{grid-template-columns:repeat(2,1fr);}
+  .today-stat-val{font-size:.95rem;}
+
+  /* KPIs 2 col */
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+  .kpi-value{font-size:1.15rem;}
+  .kpi-card{padding:14px;}
+  .kpi-icon{width:28px;height:28px;font-size:.85rem;margin-bottom:8px;}
+
+  /* Charts */
+  .charts-row{grid-template-columns:1fr;}
+
+  /* Tipos */
+  .tipo-grid{grid-template-columns:1fr;}
+  .tipo-stat-val{font-size:.95rem;}
+
+  /* Tables */
+  table{min-width:560px;}
+
+  /* Leads: cards on mobile */
+  .leads-table-wrap{display:none;}
+  .lead-cards{display:flex;}
+
+  /* Section header */
+  .section-header{flex-wrap:wrap;}
+
+  /* Forms: 1 col */
+  .form-grid{grid-template-columns:1fr;}
+  .modal{padding:20px 16px;}
+
+  /* Bottom nav */
+  .bottom-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:var(--ink);height:var(--bottomnav-h);z-index:50;
+    border-top:1px solid rgba(255,255,255,.08);padding:0 4px;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .bnav-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;border:none;background:none;color:rgba(255,255,255,.38);
+    font-family:'Outfit',sans-serif;font-size:.55rem;font-weight:600;
+    cursor:pointer;transition:all .15s;padding:8px 4px;
+    text-transform:uppercase;letter-spacing:.04em;
+  }
+  .bnav-icon{font-size:1.15rem;line-height:1;}
+  .bnav-item.active{color:var(--gold);}
+
+  /* FAB */
+  .fab{
+    display:flex;position:fixed;
+    bottom:calc(var(--bottomnav-h) + 16px);right:16px;
+    width:50px;height:50px;border-radius:50%;
+    background:var(--gold);color:#fff;border:none;
+    font-size:1.4rem;align-items:center;justify-content:center;
+    box-shadow:0 4px 20px rgba(200,151,58,.5);cursor:pointer;z-index:60;
+    transition:transform .15s;
+  }
+  .fab:active{transform:scale(.9);}
+}
+
+@media(max-width:380px){
+  .kpi-value{font-size:1rem;}
+  #month-tabs .tab{padding:4px 6px;font-size:.64rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- DESKTOP SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">KAREN<span>·D</span></div>
+    <div class="sub">Painel de Resultados</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-lbl">Visão Geral</div>
+    <button class="nav-item active" onclick="navTo('overview',this)"><span class="icon">📊</span> Dashboard</button>
+    <button class="nav-item" onclick="navTo('daily',this)"><span class="icon">📅</span> Visão Diária</button>
+    <div class="nav-lbl">Campanhas</div>
+    <button class="nav-item" onclick="navTo('fixo',this)"><span class="icon">🏠</span> Tráfego Fixo</button>
+    <button class="nav-item" onclick="navTo('latam',this)"><span class="icon">🌎</span> Lançamento LATAM</button>
+    <button class="nav-item" onclick="navTo('criativos',this)"><span class="icon">🎨</span> Anúncios</button>
+    <div class="nav-lbl">Leads</div>
+    <button class="nav-item" onclick="navTo('leads',this)"><span class="icon">📋</span> Leads</button>
+    <div class="nav-lbl">Config</div>
+    <button class="nav-item" onclick="navTo('import',this)"><span class="icon">⬆️</span> Atualizar Dados</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="nav-item" onclick="openAddLead()"><span class="icon">➕</span> Adicionar Lead</button>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bnav-item active" onclick="navTo('overview',this,true)" data-page="overview"><span class="bnav-icon">📊</span>Dash</button>
+  <button class="bnav-item" onclick="navTo('fixo',this,true)" data-page="fixo"><span class="bnav-icon">🏠</span>Fixo</button>
+  <button class="bnav-item" onclick="navTo('latam',this,true)" data-page="latam"><span class="bnav-icon">🌎</span>LATAM</button>
+  <button class="bnav-item" onclick="navTo('leads',this,true)" data-page="leads"><span class="bnav-icon">📋</span>Leads</button>
+  <button class="bnav-item" onclick="navTo('import',this,true)" data-page="import"><span class="bnav-icon">⬆️</span>Dados</button>
+</nav>
+
+<!-- MOBILE FAB -->
+<button class="fab" onclick="openAddDay()">+</button>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="page-title" id="page-title">Dashboard</div>
+      <div class="live-badge"><span class="live-dot"></span> Dados de hoje</div>
+    </div>
+    <div class="topbar-right">
+      <div id="month-tabs" class="tabs">
+        <button class="tab active" onclick="setMonth('jan',this)">Jan</button>
+        <button class="tab" onclick="setMonth('fev',this)">Fev</button>
+        <button class="tab" onclick="setMonth('mar',this)">Mar</button>
+        <button class="tab" onclick="setMonth('abr',this)">Abr</button>
+        <button class="tab" onclick="setMonth('mai',this)">Mai</button>
+        <button class="tab" onclick="setMonth('jun',this)">Jun</button>
+      </div>
+      <button class="btn btn-primary" onclick="openAddDay()">✏️ Inserir dia</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="page-panel active" id="panel-overview">
+      <div class="today-strip">
+        <div class="today-top">
+          <div><div class="today-label">Hoje</div><div class="today-date" id="today-date">—</div></div>
+          <button class="btn btn-gold btn-sm" onclick="openAddDay()">+ Inserir hoje</button>
+        </div>
+        <div class="today-stats">
+          <div class="today-stat"><div class="today-stat-val" id="t-invest">R$&nbsp;0</div><div class="today-stat-lbl">Investido</div></div>
+          <div class="today-stat"><div class="today-stat-val" id="t-leads">0</div><div class="today-stat-lbl">Leads</div></div>
+          <div class="today-stat"><div class="today-stat-val" id="t-cpl">R$&nbsp;—</div><div class="today-stat-lbl">CPL</div></div>
+          <div class="today-stat"><div class="today-stat-val" id="t-conv">—%</div><div class="today-stat-lbl">Conversão</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header">
+          <div><div class="section-title">Resumo — <span id="month-label">Janeiro</span></div><div class="section-sub">Acumulado do mês</div></div>
+        </div>
+
+        <!-- Summary text -->
+        <div class="summary-card" style="margin-bottom:14px">
+          <div class="summary-label">📋 Resumo automático</div>
+          <div class="summary-text" id="summary-text">Nenhum dado inserido ainda. Clique em "Inserir hoje" para começar.</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon" style="background:var(--blue-light)">💰</div><div class="kpi-label">Investimento</div><div class="kpi-value" id="kpi-invest">R$ 0</div><div class="kpi-delta delta-neutral" id="d-invest">—</div></div>
+          <div class="kpi-card"><div class="kpi-icon" style="background:var(--gold-light)">👥</div><div class="kpi-label">Leads</div><div class="kpi-value" id="kpi-leads">0</div><div class="kpi-delta delta-neutral" id="d-leads">—</div></div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:var(--green-light)">🎯</div>
+            <div class="kpi-label">CPL Médio</div>
+            <div class="kpi-value" id="kpi-cpl">R$ —</div>
+            <div id="cpl-semaforo" class="cpl-badge cpl-green" style="margin-top:6px;display:none"><span class="cpl-dot"></span><span id="cpl-label">Ótimo</span></div>
+            <div class="kpi-delta delta-neutral" id="d-cpl" style="margin-top:4px">—</div>
+          </div>
+          <div class="kpi-card"><div class="kpi-icon" style="background:var(--red-light)">📈</div><div class="kpi-label">Conversão</div><div class="kpi-value" id="kpi-conv">—%</div><div class="kpi-delta delta-neutral" id="d-conv">—</div></div>
+          <div class="kpi-card"><div class="kpi-icon" style="background:var(--orange-light)">🏡</div><div class="kpi-label">Vendas</div><div class="kpi-value" id="kpi-vendas">0</div><div class="kpi-delta delta-neutral" id="d-vendas">—</div></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="section-title" style="margin-bottom:6px">Dia a Dia do Mês</div>
+          <div class="section-sub" style="margin-bottom:12px">Investimento × Leads por dia</div>
+          <div class="chart-legend">
+            <div class="chart-legend-item"><div class="leg-dot" style="background:var(--blue)"></div>Investimento</div>
+            <div class="chart-legend-item"><div class="leg-dot" style="background:var(--gold)"></div>Leads</div>
+          </div>
+          <div class="bar-row-wrap" id="daily-bars">
+            <div style="color:var(--ink3);font-size:.75rem;margin:auto;text-align:center">Nenhum dado ainda.<br>Insira dias ou importe CSV.</div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="section-title" style="margin-bottom:4px">Funil do Mês</div>
+          <div class="section-sub" style="margin-bottom:14px">Do alcance à venda</div>
+          <div class="funnel-steps">
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Impressões</span><span class="f-count" id="f-imp">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-imp" style="width:100%;background:var(--blue)"></div></div>
+              <span class="f-pct">100%</span>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Cliques</span><span class="f-count" id="f-cli">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-cli" style="width:0%;background:var(--gold)"></div></div>
+              <span class="f-pct" id="fp-cli">—</span>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Leads</span><span class="f-count" id="f-lea">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-lea" style="width:0%;background:var(--green)"></div></div>
+              <span class="f-pct" id="fp-lea">—</span>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Vendas</span><span class="f-count" id="f-ven">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-ven" style="width:0%;background:var(--red)"></div></div>
+              <span class="f-pct" id="fp-ven">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY -->
+    <div class="page-panel" id="panel-daily">
+      <div class="section-header">
+        <div><div class="section-title">Visão Diária</div><div class="section-sub">Todos os dias do mês</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openAddDay()">+ Inserir dia</button>
+      </div>
+      <div class="table-card"><div class="table-scroll">
+        <table>
+          <thead><tr><th>Data</th><th>Investimento</th><th>Impressões</th><th>Cliques</th><th>Leads</th><th>CPL</th><th>Vendas</th><th>Conv.</th><th></th></tr></thead>
+          <tbody id="daily-table-body"><tr><td colspan="9" style="text-align:center;color:var(--ink3);padding:24px">Nenhum dado inserido ainda.</td></tr></tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <!-- CRIATIVOS -->
+    <div class="page-panel" id="panel-criativos">
+      <div class="section-header">
+        <div><div class="section-title">Criativos & Conjuntos</div><div class="section-sub">Performance por criativo</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openAddCriativo()">+ Adicionar</button>
+      </div>
+      <div class="table-card"><div class="table-scroll">
+        <table>
+          <thead><tr><th>Nome</th><th>Tipo</th><th>Formato</th><th>Leads</th><th>Invest.</th><th>CPL</th><th>Conv.</th><th>Performance</th><th>Status</th></tr></thead>
+          <tbody id="criativos-body">
+            <tr>
+              <td><strong>Stories — Apt Vista Mar</strong></td>
+              <td><span class="tag tag-fixo">Fixo</span></td>
+              <td>Stories</td><td>42</td><td>R$ 980</td><td>R$ 23</td><td>7,2%</td>
+              <td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:88%;background:var(--green)"></div></div><span style="font-size:.72rem;font-weight:700">88%</span></div></td>
+              <td><span class="tag tag-ativo">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>Feed — Torre Latina</strong></td>
+              <td><span class="tag tag-lanc">Lançamento</span></td>
+              <td>Carrossel</td><td>59</td><td>R$ 1.640</td><td>R$ 28</td><td>6,1%</td>
+              <td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:61%;background:var(--gold)"></div></div><span style="font-size:.72rem;font-weight:700">61%</span></div></td>
+              <td><span class="tag tag-ativo">Ativo</span></td>
+            </tr>
+            <tr>
+              <td><strong>Reels — Casas Norte</strong></td>
+              <td><span class="tag tag-fixo">Fixo</span></td>
+              <td>Reels</td><td>22</td><td>R$ 860</td><td>R$ 39</td><td>3,8%</td>
+              <td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:38%;background:var(--orange)"></div></div><span style="font-size:.72rem;font-weight:700;color:var(--orange)">38%</span></div></td>
+              <td><span class="tag tag-otimizar">Otimizar</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <!-- TRÁFEGO FIXO -->
+    <div class="page-panel" id="panel-fixo">
+      <div class="section-header">
+        <div><div class="section-title">🏠 Tráfego Fixo — Imobiliária</div><div class="section-sub">Campanhas do imóvel fixo no período</div></div>
+      </div>
+      <div class="tipo-grid">
+        <div class="tipo-card">
+          <span class="tipo-badge badge-fixo">Resultados do Mês</span>
+          <div class="tipo-stat-row">
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-invest">R$ 0</div><div class="tipo-stat-lbl">Investimento</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-leads">0</div><div class="tipo-stat-lbl">Leads</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-cpl">R$ —</div><div class="tipo-stat-lbl">CPL</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-conv">—%</div><div class="tipo-stat-lbl">Conversão</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-vendas">0</div><div class="tipo-stat-lbl">Vendas</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-share">—%</div><div class="tipo-stat-lbl">% dos Leads</div></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="section-title" style="margin-bottom:4px">Funil — Tráfego Fixo</div>
+          <div class="section-sub" style="margin-bottom:14px">Do alcance à venda</div>
+          <div class="funnel-steps">
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Impressões</span><span class="f-count" id="ff-imp-f">0</span></div>
+              <div class="f-track"><div class="f-fill" style="width:100%;background:var(--blue)"></div></div>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Leads</span><span class="f-count" id="ff-lea-f">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-lea-fixo" style="width:0%;background:var(--green)"></div></div>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Vendas</span><span class="f-count" id="ff-ven-f">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-ven-fixo" style="width:0%;background:var(--gold)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANÇAMENTO LATAM -->
+    <div class="page-panel" id="panel-latam">
+      <div class="section-header">
+        <div><div class="section-title">🌎 Lançamento LATAM — América Latina</div><div class="section-sub">Campanhas do lançamento no período</div></div>
+      </div>
+      <div class="tipo-grid">
+        <div class="tipo-card">
+          <span class="tipo-badge badge-lanc">Resultados do Mês</span>
+          <div class="tipo-stat-row">
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-invest">R$ 0</div><div class="tipo-stat-lbl">Investimento</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-leads">0</div><div class="tipo-stat-lbl">Leads</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-cpl">R$ —</div><div class="tipo-stat-lbl">CPL</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-conv">—%</div><div class="tipo-stat-lbl">Conversão</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-vendas">0</div><div class="tipo-stat-lbl">Vendas</div></div>
+            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-share">—%</div><div class="tipo-stat-lbl">% dos Leads</div></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="section-title" style="margin-bottom:4px">Funil — Lançamento LATAM</div>
+          <div class="section-sub" style="margin-bottom:14px">Do alcance à live</div>
+          <div class="funnel-steps">
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Impressões</span><span class="f-count" id="ff-imp-l">0</span></div>
+              <div class="f-track"><div class="f-fill" style="width:100%;background:var(--blue)"></div></div>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Leads LP</span><span class="f-count" id="ff-lea-l">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-lea-latam" style="width:0%;background:var(--green)"></div></div>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Grupo WhatsApp</span><span class="f-count" id="ff-grp-l">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-grp-latam" style="width:0%;background:var(--gold)"></div></div>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Presença na Live</span><span class="f-count" id="ff-live-l">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-live-latam" style="width:0%;background:var(--orange)"></div></div>
+            </div>
+            <div class="f-step">
+              <div class="f-header"><span class="f-name">Vendas</span><span class="f-count" id="ff-ven-l">0</span></div>
+              <div class="f-track"><div class="f-fill" id="ff-ven-latam" style="width:0%;background:var(--red)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADS -->
+    <div class="page-panel" id="panel-leads">
+      <div class="section-header">
+        <div><div class="section-title">Tabela de Leads</div><div class="section-sub">Acompanhe e qualifique cada lead</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="exportLeads()">⬇️ CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="openAddLead()">+ Lead</button>
+        </div>
+      </div>
+      <div class="lead-filters">
+        <button class="filter-btn active" onclick="filterLeads('todos',this)">Todos</button>
+        <button class="filter-btn" onclick="filterLeads('quente',this)">🔴 Quente</button>
+        <button class="filter-btn" onclick="filterLeads('morno',this)">🟠 Morno</button>
+        <button class="filter-btn" onclick="filterLeads('frio',this)">🔵 Frio</button>
+        <button class="filter-btn" onclick="filterLeads('vendido',this)">🟢 Vendido</button>
+      </div>
+      <!-- Desktop -->
+      <div class="table-card leads-table-wrap"><div class="table-scroll">
+        <table>
+          <thead><tr><th>Nome</th><th>Telefone</th><th>Email</th><th>Tipo</th><th>Origem</th><th>Data</th><th>Status</th><th>Obs.</th><th></th></tr></thead>
+          <tbody id="leads-body"></tbody>
+        </table>
+      </div></div>
+      <!-- Mobile -->
+      <div class="lead-cards" id="leads-cards"></div>
+    </div>
+
+    <!-- IMPORT -->
+    <div class="page-panel" id="panel-import">
+      <div class="section-header">
+        <div><div class="section-title">Importar CSV do Meta Ads</div><div class="section-sub">Exporte do Gerenciador e faça upload aqui</div></div>
+      </div>
+      <div class="upload-zone" onclick="document.getElementById('csv-input').click()"
+        ondragover="event.preventDefault();this.classList.add('dragover')"
+        ondragleave="this.classList.remove('dragover')"
+        ondrop="handleDrop(event)">
+        <div class="upload-icon">📂</div>
+        <div class="upload-title">Toque ou arraste o CSV aqui</div>
+        <div class="upload-sub">Meta Ads → Relatórios → Por Dia → Exportar CSV</div>
+        <div class="upload-format">Colunas: Data | Valor gasto | Impressões | Cliques | Leads | Tipo | Vendas</div>
+      </div>
+      <input type="file" id="csv-input" accept=".csv" onchange="handleCSV(this)">
+      <div id="csv-status" style="margin-top:14px;font-size:.82rem;color:var(--green);font-weight:600"></div>
+      <div class="chart-card" style="margin-top:0">
+        <div class="section-title" style="margin-bottom:12px">Como exportar do Meta Ads</div>
+        <ol style="display:flex;flex-direction:column;gap:10px;padding-left:18px;color:var(--ink2);font-size:.8rem;line-height:1.6">
+          <li>Acesse <strong>Gerenciador de Anúncios → Campanhas</strong></li>
+          <li>Clique em <strong>Relatórios → Exportar relatório de tabela</strong></li>
+          <li>Selecione o período e marque <strong>Detalhamento por dia</strong></li>
+          <li>Garanta as colunas: <em>Valor gasto, Impressões, Cliques, Resultados</em></li>
+          <li>Clique <strong>Exportar → CSV</strong> e faça upload aqui</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-day">
+  <div class="modal">
+    <div class="modal-title">Inserir Dados do Dia</div>
+    <div class="modal-sub">Preencha com os dados do Gerenciador de Anúncios</div>
+    <div class="form-grid">
+      <div class="form-group" style="grid-column:1/-1"><label>Data</label><input type="date" id="d-data"></div>
+      <div class="form-group"><label>Mês</label><select id="d-mes"><option value="jan">Janeiro</option><option value="fev">Fevereiro</option><option value="mar">Março</option><option value="abr">Abril</option><option value="mai">Maio</option><option value="jun">Junho</option></select></div>
+      <div class="form-group"><label>Investimento (R$)</label><input type="number" id="d-invest" placeholder="Ex: 320"></div>
+      <div class="form-group"><label>Impressões</label><input type="number" id="d-imp" placeholder="Ex: 12000"></div>
+      <div class="form-group"><label>Cliques</label><input type="number" id="d-cli" placeholder="Ex: 210"></div>
+      <div class="form-group"><label>Leads Totais</label><input type="number" id="d-lea" placeholder="Ex: 14"></div>
+      <div class="form-group"><label>Leads — Fixo</label><input type="number" id="d-fixo" placeholder="Ex: 8"></div>
+      <div class="form-group"><label>Leads — Lançamento</label><input type="number" id="d-lanc" placeholder="Ex: 6"></div>
+      <div class="form-group"><label>Invest. Fixo (R$)</label><input type="number" id="d-i-fixo" placeholder="Ex: 180"></div>
+      <div class="form-group"><label>Invest. Lançamento (R$)</label><input type="number" id="d-i-lanc" placeholder="Ex: 140"></div>
+      <div class="form-group" style="grid-column:1/-1"><label>Vendas do dia</label><input type="number" id="d-vendas" placeholder="Ex: 1"></div>
+      <div class="form-group"><label>Grupo WhatsApp (LATAM)</label><input type="number" id="d-grp" placeholder="Ex: 80"></div>
+      <div class="form-group"><label>Presença na Live (LATAM)</label><input type="number" id="d-live" placeholder="Ex: 45"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-day')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveDay()">Salvar →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-lead">
+  <div class="modal">
+    <div class="modal-title">Adicionar Lead</div>
+    <div class="modal-sub">Registre um novo lead captado</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Nome</label><input type="text" id="l-nome" placeholder="Nome"></div>
+      <div class="form-group"><label>Telefone</label><input type="tel" id="l-tel" placeholder="(11) 99999-9999"></div>
+      <div class="form-group" style="grid-column:1/-1"><label>Email</label><input type="email" id="l-email" placeholder="email@exemplo.com"></div>
+      <div class="form-group"><label>Tipo de Interesse</label><select id="l-tipo"><option value="fixo">Imóvel Fixo</option><option value="lancamento">Lançamento América Latina</option></select></div>
+      <div class="form-group"><label>Origem</label><select id="l-origem"><option>Formulário Meta</option><option>Site</option><option>WhatsApp</option><option>Indicação</option><option>Outro</option></select></div>
+      <div class="form-group"><label>Status</label><select id="l-status"><option value="quente">🔴 Quente</option><option value="morno">🟠 Morno</option><option value="frio" selected>🔵 Frio</option><option value="vendido">🟢 Vendido</option><option value="invalido">⚫ Inválido</option></select></div>
+      <div class="form-group"><label>Data</label><input type="date" id="l-data"></div>
+      <div class="form-group" style="grid-column:1/-1"><label>Observações</label><input type="text" id="l-obs" placeholder="Ex: 2 quartos, orçamento 500k"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-lead')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveLead()">Salvar →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-criativo">
+  <div class="modal">
+    <div class="modal-title">Adicionar Criativo</div>
+    <div class="modal-sub">Registre a performance de um criativo ou conjunto</div>
+    <div class="form-grid">
+      <div class="form-group" style="grid-column:1/-1"><label>Nome</label><input type="text" id="c-nome" placeholder="Ex: Stories — Apt Vista Mar"></div>
+      <div class="form-group"><label>Tipo</label><select id="c-tipo"><option value="fixo">Imóvel Fixo</option><option value="lancamento">Lançamento</option></select></div>
+      <div class="form-group"><label>Formato</label><select id="c-formato"><option>Feed Imagem</option><option>Feed Carrossel</option><option>Stories</option><option>Reels</option></select></div>
+      <div class="form-group"><label>Leads</label><input type="number" id="c-leads" placeholder="Ex: 42"></div>
+      <div class="form-group"><label>Investimento (R$)</label><input type="number" id="c-invest" placeholder="Ex: 980"></div>
+      <div class="form-group"><label>Vendas</label><input type="number" id="c-vendas" placeholder="Ex: 3"></div>
+      <div class="form-group"><label>Status</label><select id="c-status"><option value="ativo">Ativo</option><option value="pausado">Pausado</option><option value="otimizar">Otimizar</option></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-criativo')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveCriativo()">Salvar →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MONTHS=['jan','fev','mar','abr','mai','jun'];
+const MN={jan:'Janeiro',fev:'Fevereiro',mar:'Março',abr:'Abril',mai:'Maio',jun:'Junho'};
+let S={month:'jan',page:'overview',days:{jan:[],fev:[],mar:[],abr:[],mai:[],jun:[]},leads:[],leadFilter:'todos'};
+
+// Demo data
+S.days.jan=[
+  {data:'2025-01-06',invest:280,imp:8200,cli:145,lea:10,fixo:6,lanc:4,iF:160,iL:120,vendas:1},
+  {data:'2025-01-07',invest:310,imp:9500,cli:168,lea:13,fixo:8,lanc:5,iF:180,iL:130,vendas:0},
+  {data:'2025-01-08',invest:290,imp:8800,cli:152,lea:11,fixo:7,lanc:4,iF:165,iL:125,vendas:1},
+  {data:'2025-01-09',invest:340,imp:10200,cli:188,lea:15,fixo:9,lanc:6,iF:200,iL:140,vendas:0},
+  {data:'2025-01-10',invest:270,imp:7900,cli:130,lea:9,fixo:5,lanc:4,iF:150,iL:120,vendas:2},
+  {data:'2025-01-13',invest:380,imp:11500,cli:210,lea:18,fixo:11,lanc:7,iF:220,iL:160,vendas:1},
+  {data:'2025-01-14',invest:320,imp:9800,cli:175,lea:14,fixo:8,lanc:6,iF:185,iL:135,vendas:0},
+  {data:'2025-01-15',invest:410,imp:12400,cli:228,lea:19,fixo:12,lanc:7,iF:240,iL:170,vendas:2},
+  {data:'2025-01-16',invest:355,imp:10700,cli:192,lea:16,fixo:10,lanc:6,iF:205,iL:150,vendas:1},
+  {data:'2025-01-17',invest:285,imp:8600,cli:148,lea:10,fixo:6,lanc:4,iF:160,iL:125,vendas:0},
+  {data:'2025-01-20',invest:430,imp:13100,cli:240,lea:21,fixo:13,lanc:8,iF:255,iL:175,vendas:1},
+  {data:'2025-01-21',invest:390,imp:11800,cli:215,lea:17,fixo:10,lanc:7,iF:225,iL:165,vendas:0},
+];
+S.leads=[
+  {nome:'Carlos Mendes',tel:'(11) 99821-3040',email:'carlos@gmail.com',tipo:'fixo',origem:'Formulário Meta',data:'2025-01-08',status:'quente',obs:'Busca 3 quartos, Zona Sul'},
+  {nome:'Ana Paula Silva',tel:'(21) 98744-2211',email:'anapaula@hotmail.com',tipo:'lancamento',origem:'Site',data:'2025-01-10',status:'vendido',obs:'Comprou Unidade 402'},
+  {nome:'Roberto Faria',tel:'(11) 97632-8812',email:'roberto.f@gmail.com',tipo:'fixo',origem:'Formulário Meta',data:'2025-01-13',status:'morno',obs:'Precisa financiamento'},
+  {nome:'Juliana Costa',tel:'(31) 99211-5544',email:'jucosta@gmail.com',tipo:'lancamento',origem:'WhatsApp',data:'2025-01-15',status:'frio',obs:'Só pesquisando'},
+  {nome:'Marcos Pereira',tel:'(11) 98833-6677',email:'marcos.p@yahoo.com',tipo:'fixo',origem:'Formulário Meta',data:'2025-01-16',status:'quente',obs:'Quer agendar visita'},
+];
+
+function navTo(page,el,mob=false){
+  S.page=page;
+  document.querySelectorAll('.sidebar .nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  if(!mob){const b=document.querySelector(`.bnav-item[data-page="${page}"]`);if(b)b.classList.add('active');}
+  document.querySelectorAll('.page-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+page).classList.add('active');
+  const T={overview:'Dashboard',daily:'Visão Diária',criativos:'Anúncios',fixo:'Tráfego Fixo',latam:'Lançamento LATAM',leads:'Leads',import:'Atualizar Dados'};
+  document.getElementById('page-title').textContent=T[page]||page;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setMonth(m,el){
+  S.month=m;
+  document.querySelectorAll('#month-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('month-label').textContent=MN[m];
+  render();
+}
+
+const fmt=n=>(+n||0).toLocaleString('pt-BR');
+const fmtR=n=>'R$ '+Math.round(+n||0).toLocaleString('pt-BR');
+const fmtD=iso=>{if(!iso)return'—';const[y,m,d]=iso.split('-');return`${d}/${m}/${y}`;};
+const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+function getDays(m){return S.days[m]||[];}
+function sum(days){return days.reduce((a,d)=>({invest:a.invest+(+d.invest||0),imp:a.imp+(+d.imp||0),cli:a.cli+(+d.cli||0),lea:a.lea+(+d.lea||0),fixo:a.fixo+(+d.fixo||0),lanc:a.lanc+(+d.lanc||0),iF:a.iF+(+d.iF||0),iL:a.iL+(+d.iL||0),vendas:a.vendas+(+d.vendas||0),grp:a.grp+(+d.grp||0),live:a.live+(+d.live||0)}),{invest:0,imp:0,cli:0,lea:0,fixo:0,lanc:0,iF:0,iL:0,vendas:0,grp:0,live:0});}
+
+function render(){rToday();rKPIs();rBars();rFunnel();rDailyTable();rTipos();rLeads();rSummary();}
+
+function rSummary(){
+  const d=getDays(S.month),c=sum(d);
+  const el=document.getElementById('summary-text');
+  if(!c.lea){el.textContent='Nenhum dado inserido ainda. Clique em "+ Inserir hoje" para começar.';return;}
+  const cpl=c.lea>0?Math.round(c.invest/c.lea):0;
+  const bestDay=d.reduce((a,b)=>(+b.lea||0)>(+a.lea||0)?b:a,d[0]);
+  const bestDayStr=bestDay?fmtD(bestDay.data):'—';
+  const conv=c.lea>0?((c.vendas/c.lea)*100).toFixed(1):0;
+  el.textContent=`Este mês você investiu ${fmtR(c.invest)}, gerou ${fmt(c.lea)} leads a ${fmtR(cpl)} cada. Melhor dia: ${bestDayStr} com ${bestDay?.lea||0} leads. Conversão atual: ${conv}%. ${c.vendas>0?`${c.vendas} venda${c.vendas>1?'s':''} realizada${c.vendas>1?'s':''}.`:'Nenhuma venda registrada ainda.'}`;
+}
+
+function rCPLSemaforo(cpl){
+  const el=document.getElementById('cpl-semaforo');
+  const lbl=document.getElementById('cpl-label');
+  if(!cpl){el.style.display='none';return;}
+  el.style.display='inline-flex';
+  if(cpl<=40){el.className='cpl-badge cpl-green';lbl.textContent='CPL Ótimo ✓';}
+  else if(cpl<=70){el.className='cpl-badge cpl-yellow';lbl.textContent='CPL Atenção';}
+  else{el.className='cpl-badge cpl-red';lbl.textContent='CPL Alto ↑';}
+}
+
+function rToday(){
+  const now=new Date();
+  document.getElementById('today-date').textContent=now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+  const iso=now.toISOString().slice(0,10);
+  const t=getDays(S.month).find(d=>d.data===iso);
+  if(t){
+    set('t-invest',fmtR(t.invest));set('t-leads',t.lea);
+    set('t-cpl',t.lea>0?fmtR(t.invest/t.lea):'R$ —');
+    set('t-conv',t.lea>0?((t.vendas/t.lea)*100).toFixed(1)+'%':'—%');
+  }
+}
+
+function rKPIs(){
+  const d=getDays(S.month),c=sum(d);
+  const pi=MONTHS.indexOf(S.month),prev=pi>0?sum(getDays(MONTHS[pi-1])):null;
+  set('kpi-invest',fmtR(c.invest));set('kpi-leads',fmt(c.lea));
+  const cpl=c.lea>0?Math.round(c.invest/c.lea):0;
+  set('kpi-cpl',c.lea>0?fmtR(cpl):'R$ —');
+  rCPLSemaforo(cpl);
+  const conv=c.lea>0?((c.vendas/c.lea)*100).toFixed(1):'—';
+  set('kpi-conv',conv==='—'?'—%':conv+'%');set('kpi-vendas',c.vendas);
+  const pCpl=prev&&prev.lea>0?Math.round(prev.invest/prev.lea):0;
+  const pConv=prev&&prev.lea>0?+((prev.vendas/prev.lea)*100).toFixed(1):0;
+  delta('d-invest',c.invest,prev?.invest||0,false);delta('d-leads',c.lea,prev?.lea||0,false);
+  delta('d-cpl',cpl,pCpl,true);delta('d-conv',parseFloat(conv)||0,pConv,false);delta('d-vendas',c.vendas,prev?.vendas||0,false);
+}
+
+function delta(id,cur,prv,inv){
+  const el=document.getElementById(id);if(!el)return;
+  if(!prv){el.textContent='— sem comparação';el.className='kpi-delta delta-neutral';return;}
+  const p=((cur-prv)/prv*100).toFixed(0);
+  const good=inv?p<0:p>0;
+  el.textContent=(p>0?'↑ +':'↓ ')+Math.abs(p)+'% vs mês ant.';
+  el.className='kpi-delta '+(good?'delta-up':'delta-down');
+}
+
+function rBars(){
+  const days=getDays(S.month),c=document.getElementById('daily-bars');
+  if(!days.length){c.innerHTML='<div style="color:var(--ink3);font-size:.75rem;margin:auto;text-align:center">Nenhum dado ainda.<br>Insira ou importe CSV.</div>';return;}
+  const maxI=Math.max(...days.map(d=>+d.invest),1),maxL=Math.max(...days.map(d=>+d.lea),1),h=130;
+  c.innerHTML=[...days].sort((a,b)=>a.data>b.data?1:-1).map(d=>{
+    const hi=Math.max((d.invest/maxI)*h,2),hl=Math.max((d.lea/maxL)*h,2),day=d.data?d.data.split('-')[2]:'?';
+    return`<div class="daily-bar-group"><div class="daily-bars"><div class="d-bar d-bar-invest" style="height:${hi}px" title="${fmtR(d.invest)}"></div><div class="d-bar d-bar-leads" style="height:${hl}px" title="${d.lea} leads"></div></div><div class="d-label">${day}</div></div>`;
+  }).join('');
+}
+
+function rFunnel(){
+  const t=sum(getDays(S.month)),max=t.imp||1;
+  set('f-imp',fmt(t.imp));set('f-cli',fmt(t.cli));set('f-lea',fmt(t.lea));set('f-ven',fmt(t.vendas));
+  document.getElementById('ff-imp').style.width='100%';
+  ff('ff-cli','fp-cli',t.cli,max);ff('ff-lea','fp-lea',t.lea,max);ff('ff-ven','fp-ven',t.vendas,max,4);
+}
+function ff(bId,pId,val,max,min=0){
+  const p=max>0?Math.max((val/max)*100,val>0?min:0):0;
+  document.getElementById(bId).style.width=p+'%';
+  const e=document.getElementById(pId);if(e)e.textContent=max>0&&val>0?((val/max)*100).toFixed(1)+'%':'—';
+}
+
+function rDailyTable(){
+  const days=getDays(S.month),body=document.getElementById('daily-table-body');
+  if(!days.length){body.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--ink3);padding:24px">Nenhum dado inserido ainda.</td></tr>';return;}
+  body.innerHTML=[...days].sort((a,b)=>a.data>b.data?1:-1).map((d,i)=>{
+    const cpl=d.lea>0?fmtR(d.invest/d.lea):'—',conv=d.lea>0?((d.vendas/d.lea)*100).toFixed(1)+'%':'—';
+    return`<tr><td>${fmtD(d.data)}</td><td>${fmtR(d.invest)}</td><td>${fmt(d.imp)}</td><td>${fmt(d.cli)}</td><td><strong>${d.lea}</strong></td><td>${cpl}</td><td>${d.vendas}</td><td style="color:var(--green);font-weight:600">${conv}</td><td><button class="btn btn-ghost btn-sm" onclick="removeDay('${S.month}',${i})">🗑</button></td></tr>`;
+  }).join('');
+}
+
+function rTipos(){
+  const t=sum(getDays(S.month)),tot=t.lea||1;
+  // Fixo
+  set('tf-invest',fmtR(t.iF));set('tf-leads',fmt(t.fixo));set('tf-cpl',t.fixo>0?fmtR(t.iF/t.fixo):'R$ —');
+  set('tf-conv',t.fixo>0?((t.vendas*(t.fixo/tot)/t.fixo)*100).toFixed(1)+'%':'—%');
+  set('tf-vendas',Math.round(t.vendas*(t.fixo/tot)));set('tf-share',t.lea>0?((t.fixo/t.lea)*100).toFixed(0)+'%':'—%');
+  // Fixo funnel
+  set('ff-imp-f',fmt(t.imp));set('ff-lea-f',fmt(t.fixo));set('ff-ven-f',Math.round(t.vendas*(t.fixo/tot)));
+  const mf=t.imp||1;
+  document.getElementById('ff-lea-fixo').style.width=Math.max((t.fixo/mf)*100,t.fixo>0?3:0)+'%';
+  document.getElementById('ff-ven-fixo').style.width=Math.max((Math.round(t.vendas*(t.fixo/tot))/mf)*100,t.vendas>0?1:0)+'%';
+  // LATAM
+  set('tl-invest',fmtR(t.iL));set('tl-leads',fmt(t.lanc));set('tl-cpl',t.lanc>0?fmtR(t.iL/t.lanc):'R$ —');
+  set('tl-conv',t.lanc>0?((t.vendas*(t.lanc/tot)/t.lanc)*100).toFixed(1)+'%':'—%');
+  set('tl-vendas',Math.round(t.vendas*(t.lanc/tot)));set('tl-share',t.lea>0?((t.lanc/t.lea)*100).toFixed(0)+'%':'—%');
+  // LATAM funnel
+  set('ff-imp-l',fmt(t.imp));set('ff-lea-l',fmt(t.lanc));set('ff-grp-l',fmt(t.grp));set('ff-live-l',fmt(t.live));set('ff-ven-l',Math.round(t.vendas*(t.lanc/tot)));
+  const ml=t.imp||1;
+  document.getElementById('ff-lea-latam').style.width=Math.max((t.lanc/ml)*100,t.lanc>0?3:0)+'%';
+  document.getElementById('ff-grp-latam').style.width=Math.max((t.grp/ml)*100,t.grp>0?3:0)+'%';
+  document.getElementById('ff-live-latam').style.width=Math.max((t.live/ml)*100,t.live>0?2:0)+'%';
+  document.getElementById('ff-ven-latam').style.width=Math.max((Math.round(t.vendas*(t.lanc/tot))/ml)*100,t.vendas>0?1:0)+'%';
+}
+
+function rLeads(){
+  const SL={quente:'🔴 Quente',morno:'🟠 Morno',frio:'🔵 Frio',vendido:'🟢 Vendido',invalido:'⚫ Inválido'};
+  let leads=[...S.leads];
+  if(S.leadFilter!=='todos')leads=leads.filter(l=>l.status===S.leadFilter);
+  // Desktop
+  const body=document.getElementById('leads-body');
+  body.innerHTML=leads.length?leads.map((l,i)=>`<tr>
+    <td><strong>${l.nome}</strong></td><td>${l.tel}</td><td style="color:var(--ink3)">${l.email}</td>
+    <td>${l.tipo==='fixo'?'<span class="tag tag-fixo">Fixo</span>':'<span class="tag tag-lanc">Lançamento</span>'}</td>
+    <td>${l.origem}</td><td>${fmtD(l.data)}</td>
+    <td><select class="status-select" onchange="updLead(${i},this.value)">${['quente','morno','frio','vendido','invalido'].map(s=>`<option value="${s}"${l.status===s?' selected':''}>${SL[s]}</option>`).join('')}</select></td>
+    <td style="color:var(--ink3);font-size:.72rem">${l.obs}</td>
+    <td><button class="btn btn-ghost btn-sm" onclick="rmLead(${i})">🗑</button></td>
+  </tr>`).join(''):'<tr><td colspan="9" style="text-align:center;color:var(--ink3);padding:24px">Nenhum lead encontrado.</td></tr>';
+  // Mobile cards
+  const cards=document.getElementById('leads-cards');
+  cards.innerHTML=leads.length?leads.map((l,i)=>`
+    <div class="lead-card">
+      <div class="lead-card-top">
+        <div class="lead-card-name">${l.nome}</div>
+        <select class="status-select" style="font-size:.72rem" onchange="updLead(${i},this.value)">${['quente','morno','frio','vendido','invalido'].map(s=>`<option value="${s}"${l.status===s?' selected':''}>${SL[s]}</option>`).join('')}</select>
+      </div>
+      <div class="lead-card-row">📱 ${l.tel} &nbsp;·&nbsp; ✉️ ${l.email}</div>
+      <div class="lead-card-row">
+        ${l.tipo==='fixo'?'<span class="tag tag-fixo">Fixo</span>':'<span class="tag tag-lanc">Lançamento</span>'}
+        &nbsp;·&nbsp; ${l.origem} &nbsp;·&nbsp; ${fmtD(l.data)}
+      </div>
+      ${l.obs&&l.obs!=='—'?`<div class="lead-card-row">💬 ${l.obs}</div>`:''}
+    </div>`).join(''):'<div style="color:var(--ink3);font-size:.8rem;text-align:center;padding:24px">Nenhum lead encontrado.</div>';
+}
+
+function filterLeads(f,el){S.leadFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');rLeads();}
+function updLead(i,v){S.leads[i].status=v;rLeads();}
+function rmLead(i){if(confirm('Remover lead?')){S.leads.splice(i,1);rLeads();}}
+function removeDay(m,i){if(confirm('Remover este dia?')){S.days[m].splice(i,1);render();}}
+
+function openAddDay(){
+  document.getElementById('d-data').value=new Date().toISOString().slice(0,10);
+  document.getElementById('d-mes').value=S.month;
+  ['d-invest','d-imp','d-cli','d-lea','d-fixo','d-lanc','d-i-fixo','d-i-lanc','d-vendas','d-grp','d-live'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('modal-day').classList.add('open');
+}
+function openAddLead(){document.getElementById('l-data').value=new Date().toISOString().slice(0,10);document.getElementById('modal-lead').classList.add('open');}
+function openAddCriativo(){document.getElementById('modal-criativo').classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+function saveDay(){
+  const mes=document.getElementById('d-mes').value;
+  const day={data:document.getElementById('d-data').value,invest:+document.getElementById('d-invest').value||0,imp:+document.getElementById('d-imp').value||0,cli:+document.getElementById('d-cli').value||0,lea:+document.getElementById('d-lea').value||0,fixo:+document.getElementById('d-fixo').value||0,lanc:+document.getElementById('d-lanc').value||0,iF:+document.getElementById('d-i-fixo').value||0,iL:+document.getElementById('d-i-lanc').value||0,vendas:+document.getElementById('d-vendas').value||0,grp:+document.getElementById('d-grp').value||0,live:+document.getElementById('d-live').value||0};
+  const idx=S.days[mes].findIndex(d=>d.data===day.data);
+  if(idx>=0)S.days[mes][idx]=day;else S.days[mes].push(day);
+  S.month=mes;closeModal('modal-day');render();
+}
+
+function saveLead(){
+  S.leads.unshift({nome:document.getElementById('l-nome').value||'Sem nome',tel:document.getElementById('l-tel').value||'—',email:document.getElementById('l-email').value||'—',tipo:document.getElementById('l-tipo').value,origem:document.getElementById('l-origem').value,data:document.getElementById('l-data').value,status:document.getElementById('l-status').value,obs:document.getElementById('l-obs').value||'—'});
+  closeModal('modal-lead');rLeads();
+}
+
+function saveCriativo(){
+  const leads=+document.getElementById('c-leads').value||0,invest=+document.getElementById('c-invest').value||0,vendas=+document.getElementById('c-vendas').value||0;
+  const cpl=leads>0?Math.round(invest/leads):0,conv=leads>0?((vendas/leads)*100).toFixed(1):0,perf=leads>0?Math.min(Math.round((vendas/leads)*1000),100):0;
+  const status=document.getElementById('c-status').value,tipo=document.getElementById('c-tipo').value;
+  const sc={ativo:'tag-ativo',pausado:'tag-pausado',otimizar:'tag-otimizar'},sl={ativo:'Ativo',pausado:'Pausado',otimizar:'Otimizar'};
+  const pc=perf>=60?'var(--green)':perf>=30?'var(--orange)':'var(--red)';
+  const row=document.createElement('tr');
+  row.innerHTML=`<td><strong>${document.getElementById('c-nome').value||'Criativo'}</strong></td><td><span class="tag ${tipo==='fixo'?'tag-fixo':'tag-lanc'}">${tipo==='fixo'?'Fixo':'Lançamento'}</span></td><td>${document.getElementById('c-formato').value}</td><td>${leads}</td><td>${fmtR(invest)}</td><td>${cpl>0?fmtR(cpl):'—'}</td><td>${conv>0?conv+'%':'—'}</td><td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:${perf}%;background:${pc}"></div></div><span style="font-size:.72rem;font-weight:700;color:${pc}">${perf}%</span></div></td><td><span class="tag ${sc[status]}">${sl[status]}</span></td>`;
+  document.getElementById('criativos-body').prepend(row);closeModal('modal-criativo');
+}
+
+function handleDrop(e){e.preventDefault();e.currentTarget.classList.remove('dragover');if(e.dataTransfer.files[0])processCSV(e.dataTransfer.files[0]);}
+function handleCSV(input){if(input.files[0])processCSV(input.files[0]);}
+function processCSV(file){
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const lines=e.target.result.split('\n').filter(l=>l.trim());
+    let parsed=0,skipped=0;
+    for(let i=1;i<lines.length;i++){
+      const cols=lines[i].split(',').map(c=>c.trim().replace(/"/g,''));
+      if(cols.length<5){skipped++;continue;}
+      let iso=cols[0];
+      if(/\d{2}\/\d{2}\/\d{4}/.test(iso)){const[d,m,y]=iso.split('/');iso=`${y}-${m}-${d}`;}
+      const tipo=(cols[5]||'').toLowerCase().includes('lan')?'lanc':'fixo';
+      const inv=parseFloat((cols[1]||'').replace(',','.'))||0,lea=parseFloat(cols[4])||0;
+      const day={data:iso,invest:inv,imp:parseFloat(cols[2])||0,cli:parseFloat(cols[3])||0,lea,fixo:tipo==='fixo'?lea:0,lanc:tipo==='lanc'?lea:0,iF:tipo==='fixo'?inv:0,iL:tipo==='lanc'?inv:0,vendas:parseFloat(cols[6])||0};
+      const idx=S.days[S.month].findIndex(d=>d.data===day.data);
+      if(idx>=0)S.days[S.month][idx]=day;else S.days[S.month].push(day);
+      parsed++;
+    }
+    document.getElementById('csv-status').textContent=`✅ ${parsed} dias importados!${skipped>0?` (${skipped} linhas ignoradas)`:''}`;
+    render();
+  };
+  reader.readAsText(file);
+}
+
+function exportLeads(){
+  const h='Nome,Telefone,Email,Tipo,Origem,Data,Status,Observações';
+  const rows=S.leads.map(l=>`"${l.nome}","${l.tel}","${l.email}","${l.tipo}","${l.origem}","${l.data}","${l.status}","${l.obs}"`);
+  const blob=new Blob([[h,...rows].join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='leads.csv';a.click();
+}
+
+render();
+document.getElementById('month-label').textContent=MN[S.month];
+</script>
+</body>
+</html>
