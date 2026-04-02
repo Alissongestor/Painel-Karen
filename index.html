@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Karen Danielle · Painel de Resultados</title>
+<title>Karen Danielle · Painel de Crescimento</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f3ef;--bg2:#ede9e2;--card:#ffffff;--border:#e2ddd5;
+  --bg:#f5f3ef;--bg2:#ede9e2;--card:#fff;--border:#e2ddd5;
   --ink:#1a1714;--ink2:#5c5650;--ink3:#9e988f;
   --gold:#c8973a;--gold-light:#f7edda;
   --blue:#2563eb;--blue-light:#dbeafe;
   --green:#16a34a;--green-light:#dcfce7;
   --red:#dc2626;--red-light:#fee2e2;
   --orange:#ea580c;--orange-light:#ffedd5;
-  --sidebar-w:220px;--topbar-h:60px;--bottomnav-h:64px;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --sidebar-w:230px;--topbar-h:60px;--bnav-h:64px;
   --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04);
   --shadow-lg:0 8px 32px rgba(0,0,0,.12);
 }
@@ -22,597 +23,542 @@
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-size:14px;min-height:100vh;}
 
-/* SIDEBAR */
+/* ── SIDEBAR ── */
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--ink);display:flex;flex-direction:column;z-index:50;}
-.sidebar-logo{padding:28px 24px 24px;border-bottom:1px solid rgba(255,255,255,.07);}
-.sidebar-logo .brand{font-size:1rem;font-weight:800;color:#fff;}
-.sidebar-logo .brand span{color:var(--gold);}
-.sidebar-logo .sub{font-size:.65rem;color:rgba(255,255,255,.3);margin-top:3px;letter-spacing:.06em;text-transform:uppercase;}
-.sidebar-nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;}
-.nav-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);padding:12px 12px 6px;}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:rgba(255,255,255,.5);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Outfit',sans-serif;}
-.nav-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);}
-.nav-item.active{background:var(--gold);color:var(--ink);font-weight:700;}
-.nav-item .icon{font-size:1rem;width:20px;text-align:center;}
-.sidebar-bottom{padding:16px 12px 24px;border-top:1px solid rgba(255,255,255,.07);}
+.sb-logo{padding:24px 22px 20px;border-bottom:1px solid rgba(255,255,255,.07);}
+.sb-brand{font-size:1rem;font-weight:800;color:#fff;letter-spacing:-.01em;}
+.sb-brand span{color:var(--gold);}
+.sb-sub{font-size:.62rem;color:rgba(255,255,255,.28);margin-top:3px;letter-spacing:.06em;text-transform:uppercase;}
+.sb-nav{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;}
+.sb-lbl{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.22);padding:10px 10px 5px;}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;color:rgba(255,255,255,.48);font-size:.8rem;font-weight:500;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Outfit',sans-serif;}
+.ni:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);}
+.ni.active{background:var(--gold);color:var(--ink);font-weight:700;}
+.ni .ic{font-size:.95rem;width:18px;text-align:center;}
+.sb-bot{padding:12px 10px 20px;border-top:1px solid rgba(255,255,255,.07);}
 
-/* MAIN */
+/* ── MAIN ── */
 .main{margin-left:var(--sidebar-w);min-height:100vh;}
-
-/* TOPBAR */
 .topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;height:var(--topbar-h);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;gap:12px;}
-.topbar-left{display:flex;align-items:center;gap:12px;min-width:0;}
-.page-title{font-size:.95rem;font-weight:700;white-space:nowrap;}
-.live-badge{display:flex;align-items:center;gap:5px;background:var(--green-light);color:var(--green);border-radius:20px;padding:4px 10px;font-size:.68rem;font-weight:700;white-space:nowrap;}
-.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+.topbar-l{display:flex;align-items:center;gap:12px;min-width:0;}
+.pg-title{font-size:.92rem;font-weight:700;white-space:nowrap;}
+.live-b{display:flex;align-items:center;gap:5px;background:var(--green-light);color:var(--green);border-radius:20px;padding:3px 9px;font-size:.66rem;font-weight:700;white-space:nowrap;}
+.live-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
-.topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
-
-/* TABS */
-.tabs{display:flex;gap:3px;background:var(--bg2);border-radius:10px;padding:3px;}
-.tab{padding:5px 12px;border-radius:7px;border:none;background:transparent;color:var(--ink3);font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.topbar-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.tabs{display:flex;gap:3px;background:var(--bg2);border-radius:9px;padding:3px;}
+.tab{padding:5px 11px;border-radius:6px;border:none;background:transparent;color:var(--ink3);font-family:'Outfit',sans-serif;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .15s;}
 .tab.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow);}
-
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;}
-.btn-primary{background:var(--ink);color:#fff;}.btn-primary:hover{background:#333;}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:7px;font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;}
+.btn-dark{background:var(--ink);color:#fff;}.btn-dark:hover{background:#333;}
 .btn-ghost{background:transparent;color:var(--ink2);border:1px solid var(--border);}.btn-ghost:hover{background:var(--bg);}
 .btn-gold{background:var(--gold);color:#fff;}
-.btn-sm{padding:6px 10px;font-size:.72rem;}
+.btn-sm{padding:5px 9px;font-size:.7rem;}
+.btn-green{background:var(--green);color:#fff;}
 
-/* CONTENT */
-.content{padding:20px 24px;display:flex;flex-direction:column;gap:20px;}
-.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px;}
-.section-title{font-size:.95rem;font-weight:700;}
-.section-sub{font-size:.72rem;color:var(--ink3);margin-top:2px;}
+/* ── CONTENT ── */
+.content{padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+.sec-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap;}
+.sec-ttl{font-size:.92rem;font-weight:700;}
+.sec-sub{font-size:.7rem;color:var(--ink3);margin-top:2px;}
 
-/* TODAY STRIP */
-.today-strip{background:linear-gradient(135deg,var(--ink) 0%,#2d2926 100%);border-radius:14px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:14px;}
+/* ── TODAY ── */
+.today-strip{background:linear-gradient(135deg,var(--ink) 0%,#2d2926 100%);border-radius:14px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:12px;}
 .today-top{display:flex;justify-content:space-between;align-items:flex-start;}
-.today-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px;}
-.today-date{font-size:.95rem;font-weight:700;color:var(--gold);}
+.today-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:3px;}
+.today-dt{font-size:.92rem;font-weight:700;color:var(--gold);}
 .today-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-.today-stat{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 6px;text-align:center;}
-.today-stat-val{font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:2px;}
-.today-stat-lbl{font-size:.58rem;color:rgba(255,255,255,.4);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.ts{background:rgba(255,255,255,.06);border-radius:9px;padding:9px 6px;text-align:center;}
+.ts-val{font-size:1rem;font-weight:800;color:#fff;margin-bottom:2px;}
+.ts-lbl{font-size:.56rem;color:rgba(255,255,255,.38);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
 
-/* KPI GRID */
+/* ── KPI ── */
 .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
-.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;}
-.kpi-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px);}
-.kpi-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:12px;}
-.kpi-label{font-size:.65rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
-.kpi-value{font-size:1.4rem;font-weight:800;line-height:1;margin-bottom:7px;}
-.kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:20px;}
-.delta-up{background:var(--green-light);color:var(--green);}
-.delta-down{background:var(--red-light);color:var(--red);}
-.delta-neutral{background:var(--bg2);color:var(--ink3);}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;}
+.kpi:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px);}
+.kpi-ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-bottom:10px;}
+.kpi-lbl{font-size:.63rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.kpi-val{font-size:1.35rem;font-weight:800;line-height:1;margin-bottom:6px;}
+.delta{display:inline-flex;align-items:center;gap:3px;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;}
+.d-up{background:var(--green-light);color:var(--green);}
+.d-dn{background:var(--red-light);color:var(--red);}
+.d-n{background:var(--bg2);color:var(--ink3);}
 
-/* CHARTS */
+/* ── SUMMARY ── */
+.sum-card{background:linear-gradient(135deg,#1a1714 0%,#2d2926 100%);border-radius:13px;padding:16px 20px;color:#fff;margin-bottom:14px;}
+.sum-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:5px;}
+.sum-txt{font-size:.85rem;color:rgba(255,255,255,.82);line-height:1.6;}
+
+/* ── SEMAFORO CPL ── */
+.cpl-sem{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:.75rem;font-weight:700;margin-top:5px;}
+.cpl-g{background:var(--green-light);color:var(--green);}
+.cpl-y{background:#fef9c3;color:#ca8a04;}
+.cpl-r{background:var(--red-light);color:var(--red);}
+.cpl-dot{width:7px;height:7px;border-radius:50%;}
+.cpl-g .cpl-dot{background:var(--green);}
+.cpl-y .cpl-dot{background:#ca8a04;}
+.cpl-r .cpl-dot{background:var(--red);}
+
+/* ── CHARTS ── */
 .charts-row{display:grid;grid-template-columns:2fr 1fr;gap:14px;}
-.chart-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow);}
-.chart-legend{display:flex;gap:14px;margin-bottom:12px;}
-.chart-legend-item{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--ink2);}
-.leg-dot{width:8px;height:8px;border-radius:2px;}
-.bar-row-wrap{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:8px;overflow-x:auto;padding-bottom:4px;}
-.daily-bar-group{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:26px;}
-.daily-bars{display:flex;gap:2px;align-items:flex-end;}
-.d-bar{width:10px;border-radius:3px 3px 0 0;cursor:pointer;transition:opacity .15s;}
-.d-bar:hover{opacity:.7;}
-.d-bar-invest{background:var(--blue);}
-.d-bar-leads{background:var(--gold);}
-.d-label{font-size:.56rem;color:var(--ink3);}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:20px;box-shadow:var(--shadow);}
+.leg{display:flex;gap:12px;margin-bottom:10px;}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--ink2);}
+.leg-dot{width:7px;height:7px;border-radius:2px;}
+.bars-wrap{display:flex;align-items:flex-end;gap:4px;height:140px;overflow-x:auto;padding-bottom:4px;}
+.bg{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:24px;}
+.bbs{display:flex;gap:2px;align-items:flex-end;}
+.b{width:9px;border-radius:3px 3px 0 0;cursor:pointer;transition:opacity .15s;}
+.b:hover{opacity:.7;}
+.b-inv{background:var(--blue);}
+.b-lea{background:var(--gold);}
+.b-lbl{font-size:.54rem;color:var(--ink3);}
 
-/* FUNNEL */
-.funnel-steps{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
-.f-step{display:flex;flex-direction:column;gap:4px;}
-.f-header{display:flex;justify-content:space-between;align-items:center;}
-.f-name{font-size:.73rem;color:var(--ink2);font-weight:500;}
-.f-pct{font-size:.68rem;color:var(--ink3);}
-.f-track{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;}
-.f-fill{height:100%;border-radius:10px;transition:width 1s ease;}
-.f-count{font-size:.83rem;font-weight:700;}
+/* ── FUNNEL ── */
+.fn-steps{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+.fn-step{display:flex;flex-direction:column;gap:3px;}
+.fn-hd{display:flex;justify-content:space-between;align-items:center;}
+.fn-nm{font-size:.7rem;color:var(--ink2);font-weight:500;}
+.fn-pct{font-size:.65rem;color:var(--ink3);}
+.fn-track{height:7px;background:var(--bg2);border-radius:10px;overflow:hidden;}
+.fn-fill{height:100%;border-radius:10px;transition:width 1s ease;}
+.fn-cnt{font-size:.8rem;font-weight:700;}
 
-/* TIPO */
+/* ── METRICS GRID ── */
+.met-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;}
+.met-card{background:var(--bg);border-radius:10px;padding:12px;text-align:center;}
+.met-val{font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:2px;}
+.met-lbl{font-size:.6rem;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.3;}
+.met-sec{font-size:.62rem;color:var(--ink3);margin:14px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding-left:2px;}
+
+/* ── TIPO CARDS ── */
 .tipo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.tipo-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);}
-.tipo-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:700;}
-.badge-fixo{background:var(--blue-light);color:var(--blue);}
-.badge-lanc{background:var(--gold-light);color:var(--gold);}
-.tipo-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
-.tipo-stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center;}
-.tipo-stat-val{font-size:1.05rem;font-weight:800;margin-bottom:2px;}
-.tipo-stat-lbl{font-size:.62rem;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.tipo-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px;box-shadow:var(--shadow);}
+.tbadge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:.7rem;font-weight:700;margin-bottom:14px;}
+.tbf{background:var(--blue-light);color:var(--blue);}
+.tbl{background:var(--gold-light);color:var(--gold);}
 
-/* TABLES */
-.table-card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+/* ── TABLE ── */
+.tc{background:var(--card);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);overflow:hidden;}
+.ts-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 table{width:100%;border-collapse:collapse;}
-th{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding:10px 14px;text-align:left;background:var(--bg);border-bottom:1px solid var(--border);}
-td{padding:10px 14px;font-size:.78rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+th{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding:9px 13px;text-align:left;background:var(--bg);border-bottom:1px solid var(--border);}
+td{padding:9px 13px;font-size:.77rem;border-bottom:1px solid var(--border);vertical-align:middle;}
 tr:last-child td{border-bottom:none;}
 tbody tr:hover td{background:var(--bg);}
-.perf-bar{display:flex;align-items:center;gap:6px;}
-.perf-track{flex:1;height:4px;background:var(--bg2);border-radius:10px;min-width:40px;}
-.perf-fill{height:100%;border-radius:10px;}
+.pbar{display:flex;align-items:center;gap:5px;}
+.ptrack{flex:1;height:4px;background:var(--bg2);border-radius:10px;min-width:36px;}
+.pfill{height:100%;border-radius:10px;}
+.tag{display:inline-flex;padding:2px 7px;border-radius:20px;font-size:.6rem;font-weight:700;}
+.t-f{background:var(--blue-light);color:var(--blue);}
+.t-l{background:var(--gold-light);color:var(--gold);}
+.t-on{background:var(--green-light);color:var(--green);}
+.t-off{background:var(--bg2);color:var(--ink3);}
+.t-opt{background:var(--orange-light);color:var(--orange);}
+.t-urg{background:var(--red-light);color:var(--red);}
 
-/* TAGS */
-.tag{display:inline-flex;padding:3px 8px;border-radius:20px;font-size:.62rem;font-weight:700;}
-.tag-fixo{background:var(--blue-light);color:var(--blue);}
-.tag-lanc{background:var(--gold-light);color:var(--gold);}
-.tag-ativo{background:var(--green-light);color:var(--green);}
-.tag-pausado{background:var(--bg2);color:var(--ink3);}
-.tag-otimizar{background:var(--orange-light);color:var(--orange);}
+/* ── LEADS ── */
+.lf-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.lf-btn{padding:4px 11px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.lf-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.s-sel{background:transparent;border:none;font-family:'Outfit',sans-serif;font-size:.73rem;cursor:pointer;color:var(--ink);outline:none;}
+.lc{display:none;flex-direction:column;gap:9px;}
+.l-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:13px 15px;box-shadow:var(--shadow);}
+.lc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.lc-nm{font-size:.86rem;font-weight:700;}
+.lc-row{display:flex;gap:7px;font-size:.7rem;color:var(--ink3);margin-bottom:3px;align-items:center;flex-wrap:wrap;}
 
-/* LEADS */
-.lead-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
-.filter-btn{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .15s;}
-.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-.status-select{background:transparent;border:none;font-family:'Outfit',sans-serif;font-size:.75rem;cursor:pointer;color:var(--ink);outline:none;}
+/* ── UPLOAD ── */
+.upz{border:2px dashed var(--border);border-radius:13px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;transition:all .2s;}
+.upz:hover,.upz.dov{border-color:var(--gold);background:var(--gold-light);}
+.up-fmt{margin-top:10px;background:var(--bg);border-radius:7px;padding:9px 12px;font-size:.66rem;color:var(--ink2);text-align:left;font-family:monospace;line-height:1.6;}
 
-/* UPLOAD */
-.upload-zone{border:2px dashed var(--border);border-radius:14px;padding:28px 20px;text-align:center;background:var(--card);cursor:pointer;transition:all .2s;}
-.upload-zone:hover,.upload-zone.dragover{border-color:var(--gold);background:var(--gold-light);}
-.upload-icon{font-size:2rem;margin-bottom:8px;}
-.upload-title{font-size:.88rem;font-weight:700;margin-bottom:4px;}
-.upload-sub{font-size:.72rem;color:var(--ink3);}
-.upload-format{margin-top:12px;background:var(--bg);border-radius:8px;padding:10px 14px;font-size:.68rem;color:var(--ink2);text-align:left;font-family:monospace;line-height:1.6;}
-#csv-input{display:none;}
+/* ── KANBAN ── */
+.kb-board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start;}
+.kb-col{background:var(--bg2);border-radius:12px;padding:14px;min-height:200px;}
+.kb-col-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.kb-col-ttl{font-size:.75rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;}
+.kb-count{background:var(--card);border-radius:20px;padding:1px 8px;font-size:.65rem;font-weight:700;color:var(--ink3);}
+.kb-add{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:1.1rem;padding:2px;border-radius:5px;transition:all .15s;}
+.kb-add:hover{background:var(--border);color:var(--ink);}
+.kb-cards{display:flex;flex-direction:column;gap:8px;min-height:60px;}
+.kb-card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:11px 13px;box-shadow:var(--shadow);cursor:grab;}
+.kb-card:active{cursor:grabbing;opacity:.8;}
+.kb-card-ttl{font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.3;}
+.kb-card-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.kb-card-del{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:.8rem;opacity:.5;padding:2px 4px;border-radius:4px;}
+.kb-card-del:hover{opacity:1;color:var(--red);}
+.kb-empty{text-align:center;color:var(--ink3);font-size:.72rem;padding:12px 0;opacity:.6;}
+.kb-type{display:inline-flex;padding:2px 7px;border-radius:20px;font-size:.58rem;font-weight:700;}
+.kb-t-cri{background:var(--purple-light);color:var(--purple);}
+.kb-t-camp{background:var(--blue-light);color:var(--blue);}
+.kb-t-urg{background:var(--red-light);color:var(--red);}
+.kb-t-rot{background:var(--orange-light);color:var(--orange);}
 
-/* MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,23,20,.65);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:16px;}
-.modal-overlay.open{display:flex;}
-.modal{background:var(--card);border-radius:18px;padding:28px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
-.modal-title{font-size:1.05rem;font-weight:800;margin-bottom:4px;}
-.modal-sub{font-size:.75rem;color:var(--ink3);margin-bottom:20px;}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
-.form-group label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:5px;}
-.form-group input,.form-group select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--ink);padding:10px 11px;font-family:'Outfit',sans-serif;font-size:.83rem;outline:none;transition:border-color .2s;}
-.form-group input:focus,.form-group select:focus{border-color:var(--gold);}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+/* ── MODAL ── */
+.mo{display:none;position:fixed;inset:0;background:rgba(26,23,20,.65);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:16px;}
+.mo.open{display:flex;}
+.mo-box{background:var(--card);border-radius:16px;padding:26px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.mo-ttl{font-size:1rem;font-weight:800;margin-bottom:3px;}
+.mo-sub{font-size:.73rem;color:var(--ink3);margin-bottom:18px;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px;}
+.fg label{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:4px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--ink);padding:9px 10px;font-family:'Outfit',sans-serif;font-size:.82rem;outline:none;transition:border-color .2s;resize:vertical;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);}
+.mo-act{display:flex;gap:9px;justify-content:flex-end;}
 
-/* PAGE PANELS */
-.page-panel{display:none;}
-.page-panel.active{display:contents;}
+/* ── PAGE PANELS ── */
+.pp{display:none;}
+.pp.active{display:contents;}
 
-/* MOBILE LEAD CARDS */
-.lead-cards{display:none;flex-direction:column;gap:10px;}
-.lead-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);}
-.lead-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.lead-card-name{font-size:.88rem;font-weight:700;}
-.lead-card-row{display:flex;gap:8px;font-size:.72rem;color:var(--ink3);margin-bottom:4px;align-items:center;flex-wrap:wrap;}
+/* ── MOBILE LEAD CARDS ── */
+.lc-tbl{display:block;}
 
-/* BOTTOM NAV */
-.bottom-nav{display:none;}
+/* ── BOTTOM NAV ── */
+.bnav{display:none;}
 
-/* SCROLLBAR */
+/* ── SCROLLBAR ── */
 ::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
 
-/* CPL SEMAPHORE */
-.cpl-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:700;}
-.cpl-green{background:var(--green-light);color:var(--green);}
-.cpl-yellow{background:#fef9c3;color:#ca8a04;}
-.cpl-red{background:var(--red-light);color:var(--red);}
-.cpl-dot{width:8px;height:8px;border-radius:50%;}
-.cpl-green .cpl-dot{background:var(--green);}
-.cpl-yellow .cpl-dot{background:#ca8a04;}
-.cpl-red .cpl-dot{background:var(--red);}
-
-/* SUMMARY TEXT */
-.summary-card{background:linear-gradient(135deg,#1a1714 0%,#2d2926 100%);border-radius:14px;padding:18px 22px;color:#fff;}
-.summary-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;}
-.summary-text{font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.6;}
-
 /* ══ TABLET ══ */
-@media(max-width:1024px){
+@media(max-width:1100px){
   .kpi-grid{grid-template-columns:repeat(3,1fr);}
   .charts-row{grid-template-columns:1fr;}
   .tipo-grid{grid-template-columns:1fr;}
+  .kb-board{grid-template-columns:repeat(2,1fr);}
+  .met-grid{grid-template-columns:repeat(3,1fr);}
 }
 
 /* ══ MOBILE ══ */
 @media(max-width:768px){
   .sidebar{display:none;}
-  .main{margin-left:0;padding-bottom:var(--bottomnav-h);}
-  .topbar{padding:0 14px;height:52px;}
-  .live-badge{display:none;}
-  .topbar-right .btn:not(.btn-tab-only){display:none;}
-  #month-tabs .tab{padding:5px 8px;font-size:.68rem;}
-  .content{padding:12px 14px;gap:14px;}
-
-  /* Today */
-  .today-strip{padding:16px;}
+  .main{margin-left:0;padding-bottom:var(--bnav-h);}
+  .topbar{padding:0 12px;height:50px;}
+  .live-b{display:none;}
+  .topbar-r .btn:not(.always-show){display:none;}
+  #mtabs .tab{padding:4px 8px;font-size:.66rem;}
+  .content{padding:11px 12px;gap:13px;}
   .today-stats{grid-template-columns:repeat(2,1fr);}
-  .today-stat-val{font-size:.95rem;}
-
-  /* KPIs 2 col */
   .kpi-grid{grid-template-columns:1fr 1fr;}
-  .kpi-value{font-size:1.15rem;}
-  .kpi-card{padding:14px;}
-  .kpi-icon{width:28px;height:28px;font-size:.85rem;margin-bottom:8px;}
-
-  /* Charts */
+  .kpi-val{font-size:1.1rem;}
+  .kpi{padding:13px;}
   .charts-row{grid-template-columns:1fr;}
-
-  /* Tipos */
   .tipo-grid{grid-template-columns:1fr;}
-  .tipo-stat-val{font-size:.95rem;}
-
-  /* Tables */
-  table{min-width:560px;}
-
-  /* Leads: cards on mobile */
-  .leads-table-wrap{display:none;}
-  .lead-cards{display:flex;}
-
-  /* Section header */
-  .section-header{flex-wrap:wrap;}
-
-  /* Forms: 1 col */
-  .form-grid{grid-template-columns:1fr;}
-  .modal{padding:20px 16px;}
-
-  /* Bottom nav */
-  .bottom-nav{
+  .kb-board{grid-template-columns:1fr 1fr;}
+  .met-grid{grid-template-columns:repeat(2,1fr);}
+  table{min-width:520px;}
+  .lc-tbl{display:none;}
+  .lc{display:flex;}
+  .fg{grid-template-columns:1fr;}
+  .mo-box{padding:18px 14px;}
+  .sec-hd{gap:8px;}
+  .bnav{
     display:flex;position:fixed;bottom:0;left:0;right:0;
-    background:var(--ink);height:var(--bottomnav-h);z-index:50;
+    background:var(--ink);height:var(--bnav-h);z-index:50;
     border-top:1px solid rgba(255,255,255,.08);padding:0 4px;
     padding-bottom:env(safe-area-inset-bottom,0px);
   }
-  .bnav-item{
-    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:3px;border:none;background:none;color:rgba(255,255,255,.38);
-    font-family:'Outfit',sans-serif;font-size:.55rem;font-weight:600;
-    cursor:pointer;transition:all .15s;padding:8px 4px;
-    text-transform:uppercase;letter-spacing:.04em;
-  }
-  .bnav-icon{font-size:1.15rem;line-height:1;}
-  .bnav-item.active{color:var(--gold);}
-
-  /* FAB */
-  .fab{
-    display:flex;position:fixed;
-    bottom:calc(var(--bottomnav-h) + 16px);right:16px;
-    width:50px;height:50px;border-radius:50%;
-    background:var(--gold);color:#fff;border:none;
-    font-size:1.4rem;align-items:center;justify-content:center;
-    box-shadow:0 4px 20px rgba(200,151,58,.5);cursor:pointer;z-index:60;
-    transition:transform .15s;
-  }
+  .bni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:none;color:rgba(255,255,255,.36);font-family:'Outfit',sans-serif;font-size:.52rem;font-weight:600;cursor:pointer;transition:all .15s;padding:7px 3px;text-transform:uppercase;letter-spacing:.04em;}
+  .bni-ic{font-size:1.1rem;line-height:1;}
+  .bni.active{color:var(--gold);}
+  .fab{display:flex;position:fixed;bottom:calc(var(--bnav-h)+14px);right:14px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#fff;border:none;font-size:1.3rem;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(200,151,58,.5);cursor:pointer;z-index:60;transition:transform .15s;}
   .fab:active{transform:scale(.9);}
 }
-
 @media(max-width:380px){
-  .kpi-value{font-size:1rem;}
-  #month-tabs .tab{padding:4px 6px;font-size:.64rem;}
+  .kpi-val{font-size:.95rem;}
+  #mtabs .tab{padding:3px 6px;font-size:.62rem;}
+  .kb-board{grid-template-columns:1fr;}
 }
 </style>
 </head>
 <body>
 
-<!-- DESKTOP SIDEBAR -->
+<!-- SIDEBAR -->
 <div class="sidebar">
-  <div class="sidebar-logo">
-    <div class="brand">KAREN<span>·D</span></div>
-    <div class="sub">Painel de Resultados</div>
+  <div class="sb-logo">
+    <div class="sb-brand">KAREN<span> DANIELLE</span></div>
+    <div class="sb-sub">Painel de Resultados</div>
   </div>
-  <nav class="sidebar-nav">
-    <div class="nav-lbl">Visão Geral</div>
-    <button class="nav-item active" onclick="navTo('overview',this)"><span class="icon">📊</span> Dashboard</button>
-    <button class="nav-item" onclick="navTo('daily',this)"><span class="icon">📅</span> Visão Diária</button>
-    <div class="nav-lbl">Campanhas</div>
-    <button class="nav-item" onclick="navTo('fixo',this)"><span class="icon">🏠</span> Tráfego Fixo</button>
-    <button class="nav-item" onclick="navTo('latam',this)"><span class="icon">🌎</span> Lançamento LATAM</button>
-    <button class="nav-item" onclick="navTo('criativos',this)"><span class="icon">🎨</span> Anúncios</button>
-    <div class="nav-lbl">Leads</div>
-    <button class="nav-item" onclick="navTo('leads',this)"><span class="icon">📋</span> Leads</button>
-    <div class="nav-lbl">Config</div>
-    <button class="nav-item" onclick="navTo('import',this)"><span class="icon">⬆️</span> Atualizar Dados</button>
+  <nav class="sb-nav">
+    <div class="sb-lbl">Visão Geral</div>
+    <button class="ni active" onclick="go('overview',this)"><span class="ic">📊</span> Dashboard</button>
+    <button class="ni" onclick="go('daily',this)"><span class="ic">📅</span> Visão Diária</button>
+    <div class="sb-lbl">Campanhas</div>
+    <button class="ni" onclick="go('fixo',this)"><span class="ic">🏠</span> Tráfego Fixo</button>
+    <button class="ni" onclick="go('latam',this)"><span class="ic">🌎</span> Lançamento LATAM</button>
+    <button class="ni" onclick="go('anuncios',this)"><span class="ic">🎨</span> Anúncios</button>
+    <div class="sb-lbl">Gestão</div>
+    <button class="ni" onclick="go('leads',this)"><span class="ic">📋</span> Leads</button>
+    <button class="ni" onclick="go('kanban',this)"><span class="ic">🗂️</span> Tarefas</button>
+    <div class="sb-lbl">Config</div>
+    <button class="ni" onclick="go('import',this)"><span class="ic">⬆️</span> Atualizar Dados</button>
   </nav>
-  <div class="sidebar-bottom">
-    <button class="nav-item" onclick="openAddLead()"><span class="icon">➕</span> Adicionar Lead</button>
+  <div class="sb-bot">
+    <button class="ni" onclick="openAddLead()"><span class="ic">➕</span> Adicionar Lead</button>
   </div>
 </div>
 
 <!-- MOBILE BOTTOM NAV -->
-<nav class="bottom-nav" id="bottom-nav">
-  <button class="bnav-item active" onclick="navTo('overview',this,true)" data-page="overview"><span class="bnav-icon">📊</span>Dash</button>
-  <button class="bnav-item" onclick="navTo('fixo',this,true)" data-page="fixo"><span class="bnav-icon">🏠</span>Fixo</button>
-  <button class="bnav-item" onclick="navTo('latam',this,true)" data-page="latam"><span class="bnav-icon">🌎</span>LATAM</button>
-  <button class="bnav-item" onclick="navTo('leads',this,true)" data-page="leads"><span class="bnav-icon">📋</span>Leads</button>
-  <button class="bnav-item" onclick="navTo('import',this,true)" data-page="import"><span class="bnav-icon">⬆️</span>Dados</button>
+<nav class="bnav" id="bnav">
+  <button class="bni active" onclick="go('overview',this,true)" data-p="overview"><span class="bni-ic">📊</span>Dash</button>
+  <button class="bni" onclick="go('fixo',this,true)" data-p="fixo"><span class="bni-ic">🏠</span>Fixo</button>
+  <button class="bni" onclick="go('latam',this,true)" data-p="latam"><span class="bni-ic">🌎</span>LATAM</button>
+  <button class="bni" onclick="go('leads',this,true)" data-p="leads"><span class="bni-ic">📋</span>Leads</button>
+  <button class="bni" onclick="go('kanban',this,true)" data-p="kanban"><span class="bni-ic">🗂️</span>Tarefas</button>
 </nav>
-
-<!-- MOBILE FAB -->
 <button class="fab" onclick="openAddDay()">+</button>
 
 <!-- MAIN -->
 <div class="main">
   <div class="topbar">
-    <div class="topbar-left">
-      <div class="page-title" id="page-title">Dashboard</div>
-      <div class="live-badge"><span class="live-dot"></span> Dados de hoje</div>
+    <div class="topbar-l">
+      <div class="pg-title" id="pg-title">Dashboard</div>
+      <div class="live-b"><span class="live-dot"></span> Ao vivo</div>
     </div>
-    <div class="topbar-right">
-      <div id="month-tabs" class="tabs">
-        <button class="tab active" onclick="setMonth('jan',this)">Jan</button>
-        <button class="tab" onclick="setMonth('fev',this)">Fev</button>
-        <button class="tab" onclick="setMonth('mar',this)">Mar</button>
-        <button class="tab" onclick="setMonth('abr',this)">Abr</button>
-        <button class="tab" onclick="setMonth('mai',this)">Mai</button>
-        <button class="tab" onclick="setMonth('jun',this)">Jun</button>
+    <div class="topbar-r">
+      <div id="mtabs" class="tabs">
+        <button class="tab active" onclick="setM('jan',this)">Jan</button>
+        <button class="tab" onclick="setM('fev',this)">Fev</button>
+        <button class="tab" onclick="setM('mar',this)">Mar</button>
+        <button class="tab" onclick="setM('abr',this)">Abr</button>
+        <button class="tab" onclick="setM('mai',this)">Mai</button>
+        <button class="tab" onclick="setM('jun',this)">Jun</button>
       </div>
-      <button class="btn btn-primary" onclick="openAddDay()">✏️ Inserir dia</button>
+      <button class="btn btn-dark always-show" onclick="openAddDay()">✏️ Inserir dia</button>
     </div>
   </div>
 
   <div class="content">
 
-    <!-- OVERVIEW -->
-    <div class="page-panel active" id="panel-overview">
+    <!-- ══ DASHBOARD ══ -->
+    <div class="pp active" id="pp-overview">
       <div class="today-strip">
         <div class="today-top">
-          <div><div class="today-label">Hoje</div><div class="today-date" id="today-date">—</div></div>
+          <div><div class="today-lbl">Hoje</div><div class="today-dt" id="t-date">—</div></div>
           <button class="btn btn-gold btn-sm" onclick="openAddDay()">+ Inserir hoje</button>
         </div>
         <div class="today-stats">
-          <div class="today-stat"><div class="today-stat-val" id="t-invest">R$&nbsp;0</div><div class="today-stat-lbl">Investido</div></div>
-          <div class="today-stat"><div class="today-stat-val" id="t-leads">0</div><div class="today-stat-lbl">Leads</div></div>
-          <div class="today-stat"><div class="today-stat-val" id="t-cpl">R$&nbsp;—</div><div class="today-stat-lbl">CPL</div></div>
-          <div class="today-stat"><div class="today-stat-val" id="t-conv">—%</div><div class="today-stat-lbl">Conversão</div></div>
+          <div class="ts"><div class="ts-val" id="t-inv">R$&nbsp;0</div><div class="ts-lbl">Investido</div></div>
+          <div class="ts"><div class="ts-val" id="t-lea">0</div><div class="ts-lbl">Leads</div></div>
+          <div class="ts"><div class="ts-val" id="t-cpl">R$&nbsp;—</div><div class="ts-lbl">Custo por Lead</div></div>
+          <div class="ts"><div class="ts-val" id="t-con">—%</div><div class="ts-lbl">Conversão</div></div>
         </div>
       </div>
-
       <div>
-        <div class="section-header">
-          <div><div class="section-title">Resumo — <span id="month-label">Janeiro</span></div><div class="section-sub">Acumulado do mês</div></div>
-        </div>
-
-        <!-- Summary text -->
-        <div class="summary-card" style="margin-bottom:14px">
-          <div class="summary-label">📋 Resumo automático</div>
-          <div class="summary-text" id="summary-text">Nenhum dado inserido ainda. Clique em "Inserir hoje" para começar.</div>
-        </div>
-
+        <div class="sec-hd"><div><div class="sec-ttl">Resumo — <span id="m-lbl">Janeiro</span></div><div class="sec-sub">Acumulado do mês</div></div></div>
+        <div class="sum-card"><div class="sum-lbl">📋 Resumo automático</div><div class="sum-txt" id="sum-txt">Nenhum dado ainda. Clique em "Inserir hoje" para começar.</div></div>
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-icon" style="background:var(--blue-light)">💰</div><div class="kpi-label">Investimento</div><div class="kpi-value" id="kpi-invest">R$ 0</div><div class="kpi-delta delta-neutral" id="d-invest">—</div></div>
-          <div class="kpi-card"><div class="kpi-icon" style="background:var(--gold-light)">👥</div><div class="kpi-label">Leads</div><div class="kpi-value" id="kpi-leads">0</div><div class="kpi-delta delta-neutral" id="d-leads">—</div></div>
-          <div class="kpi-card">
-            <div class="kpi-icon" style="background:var(--green-light)">🎯</div>
-            <div class="kpi-label">CPL Médio</div>
-            <div class="kpi-value" id="kpi-cpl">R$ —</div>
-            <div id="cpl-semaforo" class="cpl-badge cpl-green" style="margin-top:6px;display:none"><span class="cpl-dot"></span><span id="cpl-label">Ótimo</span></div>
-            <div class="kpi-delta delta-neutral" id="d-cpl" style="margin-top:4px">—</div>
-          </div>
-          <div class="kpi-card"><div class="kpi-icon" style="background:var(--red-light)">📈</div><div class="kpi-label">Conversão</div><div class="kpi-value" id="kpi-conv">—%</div><div class="kpi-delta delta-neutral" id="d-conv">—</div></div>
-          <div class="kpi-card"><div class="kpi-icon" style="background:var(--orange-light)">🏡</div><div class="kpi-label">Vendas</div><div class="kpi-value" id="kpi-vendas">0</div><div class="kpi-delta delta-neutral" id="d-vendas">—</div></div>
+          <div class="kpi"><div class="kpi-ic" style="background:var(--blue-light)">💰</div><div class="kpi-lbl">Investimento</div><div class="kpi-val" id="k-inv">R$ 0</div><div class="delta d-n" id="d-inv">—</div></div>
+          <div class="kpi"><div class="kpi-ic" style="background:var(--gold-light)">👥</div><div class="kpi-lbl">Leads</div><div class="kpi-val" id="k-lea">0</div><div class="delta d-n" id="d-lea">—</div></div>
+          <div class="kpi"><div class="kpi-ic" style="background:var(--green-light)">🎯</div><div class="kpi-lbl">Custo por Lead</div><div class="kpi-val" id="k-cpl">R$ —</div><div id="cpl-sem" class="cpl-sem cpl-g" style="display:none"><span class="cpl-dot"></span><span id="cpl-lbl">Ótimo</span></div><div class="delta d-n" id="d-cpl" style="margin-top:4px">—</div></div>
+          <div class="kpi"><div class="kpi-ic" style="background:var(--red-light)">📈</div><div class="kpi-lbl">Conversão</div><div class="kpi-val" id="k-con">—%</div><div class="delta d-n" id="d-con">—</div></div>
+          <div class="kpi"><div class="kpi-ic" style="background:var(--orange-light)">🏡</div><div class="kpi-lbl">Vendas</div><div class="kpi-val" id="k-ven">0</div><div class="delta d-n" id="d-ven">—</div></div>
         </div>
       </div>
-
       <div class="charts-row">
-        <div class="chart-card">
-          <div class="section-title" style="margin-bottom:6px">Dia a Dia do Mês</div>
-          <div class="section-sub" style="margin-bottom:12px">Investimento × Leads por dia</div>
-          <div class="chart-legend">
-            <div class="chart-legend-item"><div class="leg-dot" style="background:var(--blue)"></div>Investimento</div>
-            <div class="chart-legend-item"><div class="leg-dot" style="background:var(--gold)"></div>Leads</div>
+        <div class="cc">
+          <div class="sec-ttl" style="margin-bottom:5px">Dia a Dia do Mês</div>
+          <div class="sec-sub" style="margin-bottom:10px">Investimento × Leads por dia</div>
+          <div class="leg">
+            <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div>Investimento</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div>Leads</div>
           </div>
-          <div class="bar-row-wrap" id="daily-bars">
-            <div style="color:var(--ink3);font-size:.75rem;margin:auto;text-align:center">Nenhum dado ainda.<br>Insira dias ou importe CSV.</div>
-          </div>
+          <div class="bars-wrap" id="dbars"><div style="color:var(--ink3);font-size:.73rem;margin:auto;text-align:center">Sem dados ainda.</div></div>
         </div>
-        <div class="chart-card">
-          <div class="section-title" style="margin-bottom:4px">Funil do Mês</div>
-          <div class="section-sub" style="margin-bottom:14px">Do alcance à venda</div>
-          <div class="funnel-steps">
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Impressões</span><span class="f-count" id="f-imp">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-imp" style="width:100%;background:var(--blue)"></div></div>
-              <span class="f-pct">100%</span>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Cliques</span><span class="f-count" id="f-cli">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-cli" style="width:0%;background:var(--gold)"></div></div>
-              <span class="f-pct" id="fp-cli">—</span>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Leads</span><span class="f-count" id="f-lea">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-lea" style="width:0%;background:var(--green)"></div></div>
-              <span class="f-pct" id="fp-lea">—</span>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Vendas</span><span class="f-count" id="f-ven">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-ven" style="width:0%;background:var(--red)"></div></div>
-              <span class="f-pct" id="fp-ven">—</span>
-            </div>
+        <div class="cc">
+          <div class="sec-ttl" style="margin-bottom:3px">Funil Geral</div>
+          <div class="sec-sub" style="margin-bottom:12px">Do alcance à venda</div>
+          <div class="fn-steps">
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Impressões</span><span class="fn-cnt" id="f-imp">0</span></div><div class="fn-track"><div class="fn-fill" id="ff-imp" style="width:100%;background:var(--blue)"></div></div><span class="fn-pct">100%</span></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Cliques</span><span class="fn-cnt" id="f-cli">0</span></div><div class="fn-track"><div class="fn-fill" id="ff-cli" style="width:0%;background:var(--gold)"></div></div><span class="fn-pct" id="fp-cli">—</span></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Leads</span><span class="fn-cnt" id="f-lea">0</span></div><div class="fn-track"><div class="fn-fill" id="ff-lea" style="width:0%;background:var(--green)"></div></div><span class="fn-pct" id="fp-lea">—</span></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Vendas</span><span class="fn-cnt" id="f-ven">0</span></div><div class="fn-track"><div class="fn-fill" id="ff-ven" style="width:0%;background:var(--red)"></div></div><span class="fn-pct" id="fp-ven">—</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- DAILY -->
-    <div class="page-panel" id="panel-daily">
-      <div class="section-header">
-        <div><div class="section-title">Visão Diária</div><div class="section-sub">Todos os dias do mês</div></div>
-        <button class="btn btn-primary btn-sm" onclick="openAddDay()">+ Inserir dia</button>
-      </div>
-      <div class="table-card"><div class="table-scroll">
-        <table>
-          <thead><tr><th>Data</th><th>Investimento</th><th>Impressões</th><th>Cliques</th><th>Leads</th><th>CPL</th><th>Vendas</th><th>Conv.</th><th></th></tr></thead>
-          <tbody id="daily-table-body"><tr><td colspan="9" style="text-align:center;color:var(--ink3);padding:24px">Nenhum dado inserido ainda.</td></tr></tbody>
-        </table>
+    <!-- ══ VISÃO DIÁRIA ══ -->
+    <div class="pp" id="pp-daily">
+      <div class="sec-hd"><div><div class="sec-ttl">Visão Diária</div><div class="sec-sub">Todos os dias do mês</div></div><button class="btn btn-dark btn-sm" onclick="openAddDay()">+ Inserir dia</button></div>
+      <div class="tc"><div class="ts-wrap">
+        <table><thead><tr><th>Data</th><th>Investimento</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Leads</th><th>Custo/Lead</th><th>Conv. Form.</th><th>Vendas</th><th></th></tr></thead>
+        <tbody id="daily-body"><tr><td colspan="12" style="text-align:center;color:var(--ink3);padding:24px">Nenhum dado inserido ainda.</td></tr></tbody></table>
       </div></div>
     </div>
 
-    <!-- CRIATIVOS -->
-    <div class="page-panel" id="panel-criativos">
-      <div class="section-header">
-        <div><div class="section-title">Criativos & Conjuntos</div><div class="section-sub">Performance por criativo</div></div>
-        <button class="btn btn-primary btn-sm" onclick="openAddCriativo()">+ Adicionar</button>
-      </div>
-      <div class="table-card"><div class="table-scroll">
-        <table>
-          <thead><tr><th>Nome</th><th>Tipo</th><th>Formato</th><th>Leads</th><th>Invest.</th><th>CPL</th><th>Conv.</th><th>Performance</th><th>Status</th></tr></thead>
-          <tbody id="criativos-body">
-            <tr>
-              <td><strong>Stories — Apt Vista Mar</strong></td>
-              <td><span class="tag tag-fixo">Fixo</span></td>
-              <td>Stories</td><td>42</td><td>R$ 980</td><td>R$ 23</td><td>7,2%</td>
-              <td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:88%;background:var(--green)"></div></div><span style="font-size:.72rem;font-weight:700">88%</span></div></td>
-              <td><span class="tag tag-ativo">Ativo</span></td>
-            </tr>
-            <tr>
-              <td><strong>Feed — Torre Latina</strong></td>
-              <td><span class="tag tag-lanc">Lançamento</span></td>
-              <td>Carrossel</td><td>59</td><td>R$ 1.640</td><td>R$ 28</td><td>6,1%</td>
-              <td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:61%;background:var(--gold)"></div></div><span style="font-size:.72rem;font-weight:700">61%</span></div></td>
-              <td><span class="tag tag-ativo">Ativo</span></td>
-            </tr>
-            <tr>
-              <td><strong>Reels — Casas Norte</strong></td>
-              <td><span class="tag tag-fixo">Fixo</span></td>
-              <td>Reels</td><td>22</td><td>R$ 860</td><td>R$ 39</td><td>3,8%</td>
-              <td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:38%;background:var(--orange)"></div></div><span style="font-size:.72rem;font-weight:700;color:var(--orange)">38%</span></div></td>
-              <td><span class="tag tag-otimizar">Otimizar</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div></div>
-    </div>
-
-    <!-- TRÁFEGO FIXO -->
-    <div class="page-panel" id="panel-fixo">
-      <div class="section-header">
-        <div><div class="section-title">🏠 Tráfego Fixo — Imobiliária</div><div class="section-sub">Campanhas do imóvel fixo no período</div></div>
-      </div>
+    <!-- ══ TRÁFEGO FIXO ══ -->
+    <div class="pp" id="pp-fixo">
+      <div class="sec-hd"><div><div class="sec-ttl">🏠 Tráfego Fixo — Imobiliária</div><div class="sec-sub">Campanhas de imóveis rodando em RS, SC e PR</div></div></div>
       <div class="tipo-grid">
         <div class="tipo-card">
-          <span class="tipo-badge badge-fixo">Resultados do Mês</span>
-          <div class="tipo-stat-row">
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-invest">R$ 0</div><div class="tipo-stat-lbl">Investimento</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-leads">0</div><div class="tipo-stat-lbl">Leads</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-cpl">R$ —</div><div class="tipo-stat-lbl">CPL</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-conv">—%</div><div class="tipo-stat-lbl">Conversão</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-vendas">0</div><div class="tipo-stat-lbl">Vendas</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tf-share">—%</div><div class="tipo-stat-lbl">% dos Leads</div></div>
+          <span class="tbadge tbf">📊 Resultados do Mês</span>
+          <div class="met-grid" style="grid-template-columns:repeat(2,1fr);margin-top:14px">
+            <div class="met-card"><div class="met-val" id="tf-inv">R$ 0</div><div class="met-lbl">💰 Quanto foi investido</div></div>
+            <div class="met-card"><div class="met-val" id="tf-lea">0</div><div class="met-lbl">👥 Pessoas que se cadastraram</div></div>
+            <div class="met-card"><div class="met-val" id="tf-cpl">R$ —</div><div class="met-lbl">🎯 Custo por cadastro</div></div>
+            <div class="met-card"><div class="met-val" id="tf-alcance">0</div><div class="met-lbl">👁️ Pessoas que viram o anúncio</div></div>
           </div>
+          <!-- IDs ocultos para manter compatibilidade com JS -->
+          <span id="tf-con" style="display:none"></span>
+          <span id="tf-ven" style="display:none"></span>
+          <span id="tf-shr" style="display:none"></span>
+          <span id="tf-gancho" style="display:none"></span>
+          <span id="tf-ret50" style="display:none"></span>
+          <span id="tf-ret75" style="display:none"></span>
+          <span id="tf-ret95" style="display:none"></span>
+          <span id="tf-ctr" style="display:none"></span>
+          <span id="tf-cpc" style="display:none"></span>
+          <span id="tf-cpm" style="display:none"></span>
+          <span id="tf-freq" style="display:none"></span>
+          <span id="tf-cliques" style="display:none"></span>
+          <span id="tf-form-conv" style="display:none"></span>
         </div>
-        <div class="chart-card">
-          <div class="section-title" style="margin-bottom:4px">Funil — Tráfego Fixo</div>
-          <div class="section-sub" style="margin-bottom:14px">Do alcance à venda</div>
-          <div class="funnel-steps">
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Impressões</span><span class="f-count" id="ff-imp-f">0</span></div>
-              <div class="f-track"><div class="f-fill" style="width:100%;background:var(--blue)"></div></div>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Leads</span><span class="f-count" id="ff-lea-f">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-lea-fixo" style="width:0%;background:var(--green)"></div></div>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Vendas</span><span class="f-count" id="ff-ven-f">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-ven-fixo" style="width:0%;background:var(--gold)"></div></div>
-            </div>
+        <div class="cc">
+          <div class="sec-ttl" style="margin-bottom:3px">Funil — Tráfego Fixo</div>
+          <div class="sec-sub" style="margin-bottom:12px">Do alcance à venda</div>
+          <div class="fn-steps">
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Impressões</span><span class="fn-cnt" id="ffi-imp">0</span></div><div class="fn-track"><div class="fn-fill" style="width:100%;background:var(--blue)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Cliques</span><span class="fn-cnt" id="ffi-cli">0</span></div><div class="fn-track"><div class="fn-fill" id="ffi-cli-f" style="width:0%;background:var(--gold)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Leads (Form.)</span><span class="fn-cnt" id="ffi-lea">0</span></div><div class="fn-track"><div class="fn-fill" id="ffi-lea-f" style="width:0%;background:var(--green)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Vendas</span><span class="fn-cnt" id="ffi-ven">0</span></div><div class="fn-track"><div class="fn-fill" id="ffi-ven-f" style="width:0%;background:var(--red)"></div></div></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- LANÇAMENTO LATAM -->
-    <div class="page-panel" id="panel-latam">
-      <div class="section-header">
-        <div><div class="section-title">🌎 Lançamento LATAM — América Latina</div><div class="section-sub">Campanhas do lançamento no período</div></div>
-      </div>
+    <!-- ══ LANÇAMENTO LATAM ══ -->
+    <div class="pp" id="pp-latam">
+      <div class="sec-hd"><div><div class="sec-ttl">🌎 Lançamento LATAM — América Latina</div><div class="sec-sub">Do anúncio até a venda — acompanhe cada etapa</div></div></div>
       <div class="tipo-grid">
         <div class="tipo-card">
-          <span class="tipo-badge badge-lanc">Resultados do Mês</span>
-          <div class="tipo-stat-row">
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-invest">R$ 0</div><div class="tipo-stat-lbl">Investimento</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-leads">0</div><div class="tipo-stat-lbl">Leads</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-cpl">R$ —</div><div class="tipo-stat-lbl">CPL</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-conv">—%</div><div class="tipo-stat-lbl">Conversão</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-vendas">0</div><div class="tipo-stat-lbl">Vendas</div></div>
-            <div class="tipo-stat"><div class="tipo-stat-val" id="tl-share">—%</div><div class="tipo-stat-lbl">% dos Leads</div></div>
+          <span class="tbadge tbl">📊 Resultados do Mês</span>
+          <div class="met-grid" style="grid-template-columns:repeat(2,1fr);margin-top:14px">
+            <div class="met-card"><div class="met-val" id="tl-inv">R$ 0</div><div class="met-lbl">💰 Quanto foi investido</div></div>
+            <div class="met-card"><div class="met-val" id="tl-lea">0</div><div class="met-lbl">👥 Cadastros na página</div></div>
+            <div class="met-card"><div class="met-val" id="tl-cpl">R$ —</div><div class="met-lbl">🎯 Custo por cadastro</div></div>
+            <div class="met-card"><div class="met-val" id="tl-grp">0</div><div class="met-lbl">💬 Entraram no grupo WhatsApp</div></div>
+            <div class="met-card"><div class="met-val" id="tl-live">0</div><div class="met-lbl">🎥 Presença na Live</div></div>
+            <div class="met-card"><div class="met-val" id="tl-show">—%</div><div class="met-lbl">📊 % que apareceu na live</div></div>
           </div>
+          <!-- IDs ocultos para compatibilidade JS -->
+          <span id="tl-con" style="display:none"></span>
+          <span id="tl-ven" style="display:none"></span>
+          <span id="tl-shr" style="display:none"></span>
+          <span id="tl-gancho" style="display:none"></span>
+          <span id="tl-ret50" style="display:none"></span>
+          <span id="tl-ret75" style="display:none"></span>
+          <span id="tl-ret95" style="display:none"></span>
+          <span id="tl-ctr" style="display:none"></span>
+          <span id="tl-cpc" style="display:none"></span>
+          <span id="tl-vlp" style="display:none"></span>
+          <span id="tl-cr" style="display:none"></span>
         </div>
-        <div class="chart-card">
-          <div class="section-title" style="margin-bottom:4px">Funil — Lançamento LATAM</div>
-          <div class="section-sub" style="margin-bottom:14px">Do alcance à live</div>
-          <div class="funnel-steps">
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Impressões</span><span class="f-count" id="ff-imp-l">0</span></div>
-              <div class="f-track"><div class="f-fill" style="width:100%;background:var(--blue)"></div></div>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Leads LP</span><span class="f-count" id="ff-lea-l">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-lea-latam" style="width:0%;background:var(--green)"></div></div>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Grupo WhatsApp</span><span class="f-count" id="ff-grp-l">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-grp-latam" style="width:0%;background:var(--gold)"></div></div>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Presença na Live</span><span class="f-count" id="ff-live-l">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-live-latam" style="width:0%;background:var(--orange)"></div></div>
-            </div>
-            <div class="f-step">
-              <div class="f-header"><span class="f-name">Vendas</span><span class="f-count" id="ff-ven-l">0</span></div>
-              <div class="f-track"><div class="f-fill" id="ff-ven-latam" style="width:0%;background:var(--red)"></div></div>
-            </div>
+        <div class="cc">
+          <div class="sec-ttl" style="margin-bottom:3px">Funil — Lançamento LATAM</div>
+          <div class="sec-sub" style="margin-bottom:12px">Do anúncio à venda</div>
+          <div class="fn-steps">
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Impressões</span><span class="fn-cnt" id="ffl-imp">0</span></div><div class="fn-track"><div class="fn-fill" style="width:100%;background:var(--blue)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Cliques → LP</span><span class="fn-cnt" id="ffl-cli">0</span></div><div class="fn-track"><div class="fn-fill" id="ffl-cli-f" style="width:0%;background:var(--gold)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Leads LP</span><span class="fn-cnt" id="ffl-lea">0</span></div><div class="fn-track"><div class="fn-fill" id="ffl-lea-f" style="width:0%;background:var(--green)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Grupo WhatsApp</span><span class="fn-cnt" id="ffl-grp">0</span></div><div class="fn-track"><div class="fn-fill" id="ffl-grp-f" style="width:0%;background:var(--purple)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Presença Live</span><span class="fn-cnt" id="ffl-live">0</span></div><div class="fn-track"><div class="fn-fill" id="ffl-live-f" style="width:0%;background:var(--orange)"></div></div></div>
+            <div class="fn-step"><div class="fn-hd"><span class="fn-nm">Vendas</span><span class="fn-cnt" id="ffl-ven">0</span></div><div class="fn-track"><div class="fn-fill" id="ffl-ven-f" style="width:0%;background:var(--red)"></div></div></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- LEADS -->
-    <div class="page-panel" id="panel-leads">
-      <div class="section-header">
-        <div><div class="section-title">Tabela de Leads</div><div class="section-sub">Acompanhe e qualifique cada lead</div></div>
-        <div style="display:flex;gap:6px">
-          <button class="btn btn-ghost btn-sm" onclick="exportLeads()">⬇️ CSV</button>
-          <button class="btn btn-primary btn-sm" onclick="openAddLead()">+ Lead</button>
-        </div>
-      </div>
-      <div class="lead-filters">
-        <button class="filter-btn active" onclick="filterLeads('todos',this)">Todos</button>
-        <button class="filter-btn" onclick="filterLeads('quente',this)">🔴 Quente</button>
-        <button class="filter-btn" onclick="filterLeads('morno',this)">🟠 Morno</button>
-        <button class="filter-btn" onclick="filterLeads('frio',this)">🔵 Frio</button>
-        <button class="filter-btn" onclick="filterLeads('vendido',this)">🟢 Vendido</button>
-      </div>
-      <!-- Desktop -->
-      <div class="table-card leads-table-wrap"><div class="table-scroll">
-        <table>
-          <thead><tr><th>Nome</th><th>Telefone</th><th>Email</th><th>Tipo</th><th>Origem</th><th>Data</th><th>Status</th><th>Obs.</th><th></th></tr></thead>
-          <tbody id="leads-body"></tbody>
-        </table>
+    <!-- ══ ANÚNCIOS ══ -->
+    <div class="pp" id="pp-anuncios">
+      <div class="sec-hd"><div><div class="sec-ttl">🎨 Anúncios & Criativos</div><div class="sec-sub">Performance por criativo ou conjunto</div></div><button class="btn btn-dark btn-sm" onclick="openAddCri()">+ Adicionar</button></div>
+      <div class="tc"><div class="ts-wrap">
+        <table><thead><tr><th>Nome</th><th>Tipo</th><th>Formato</th><th>Leads</th><th>Invest.</th><th>Custo/Lead</th><th>CTR</th><th>Gancho</th><th>Performance</th><th>Status</th></tr></thead>
+        <tbody id="cri-body">
+          <tr><td><strong>Vídeo Moto — Apt Vista Mar</strong></td><td><span class="tag t-f">Fixo</span></td><td>Reels</td><td>42</td><td>R$ 980</td><td>R$ 23</td><td>2,1%</td><td>38%</td><td><div class="pbar"><div class="ptrack"><div class="pfill" style="width:85%;background:var(--green)"></div></div><span style="font-size:.7rem;font-weight:700">85%</span></div></td><td><span class="tag t-on">Ativo</span></td></tr>
+          <tr><td><strong>Vale a Pena Investir — PB</strong></td><td><span class="tag t-f">Fixo</span></td><td>Vídeo Feed</td><td>37</td><td>R$ 860</td><td>R$ 23</td><td>1,8%</td><td>32%</td><td><div class="pbar"><div class="ptrack"><div class="pfill" style="width:72%;background:var(--gold)"></div></div><span style="font-size:.7rem;font-weight:700">72%</span></div></td><td><span class="tag t-on">Ativo</span></td></tr>
+          <tr><td><strong>Torre Latina — América do Sul</strong></td><td><span class="tag t-l">LATAM</span></td><td>Carrossel</td><td>59</td><td>R$ 1.640</td><td>R$ 28</td><td>1,4%</td><td>29%</td><td><div class="pbar"><div class="ptrack"><div class="pfill" style="width:61%;background:var(--gold)"></div></div><span style="font-size:.7rem;font-weight:700">61%</span></div></td><td><span class="tag t-on">Ativo</span></td></tr>
+        </tbody></table>
       </div></div>
-      <!-- Mobile -->
-      <div class="lead-cards" id="leads-cards"></div>
     </div>
 
-    <!-- IMPORT -->
-    <div class="page-panel" id="panel-import">
-      <div class="section-header">
-        <div><div class="section-title">Importar CSV do Meta Ads</div><div class="section-sub">Exporte do Gerenciador e faça upload aqui</div></div>
+    <!-- ══ LEADS ══ -->
+    <div class="pp" id="pp-leads">
+      <div class="sec-hd"><div><div class="sec-ttl">📋 Leads</div><div class="sec-sub">Acompanhe e qualifique cada lead</div></div>
+        <div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="exportLeads()">⬇️ CSV</button><button class="btn btn-dark btn-sm" onclick="openAddLead()">+ Lead</button></div>
       </div>
-      <div class="upload-zone" onclick="document.getElementById('csv-input').click()"
-        ondragover="event.preventDefault();this.classList.add('dragover')"
-        ondragleave="this.classList.remove('dragover')"
-        ondrop="handleDrop(event)">
-        <div class="upload-icon">📂</div>
-        <div class="upload-title">Toque ou arraste o CSV aqui</div>
-        <div class="upload-sub">Meta Ads → Relatórios → Por Dia → Exportar CSV</div>
-        <div class="upload-format">Colunas: Data | Valor gasto | Impressões | Cliques | Leads | Tipo | Vendas</div>
+      <div class="lf-btns">
+        <button class="lf-btn active" onclick="filterL('todos',this)">Todos</button>
+        <button class="lf-btn" onclick="filterL('quente',this)">🔴 Quente</button>
+        <button class="lf-btn" onclick="filterL('morno',this)">🟠 Morno</button>
+        <button class="lf-btn" onclick="filterL('frio',this)">🔵 Frio</button>
+        <button class="lf-btn" onclick="filterL('vendido',this)">🟢 Vendido</button>
       </div>
-      <input type="file" id="csv-input" accept=".csv" onchange="handleCSV(this)">
-      <div id="csv-status" style="margin-top:14px;font-size:.82rem;color:var(--green);font-weight:600"></div>
-      <div class="chart-card" style="margin-top:0">
-        <div class="section-title" style="margin-bottom:12px">Como exportar do Meta Ads</div>
-        <ol style="display:flex;flex-direction:column;gap:10px;padding-left:18px;color:var(--ink2);font-size:.8rem;line-height:1.6">
-          <li>Acesse <strong>Gerenciador de Anúncios → Campanhas</strong></li>
+      <div class="tc lc-tbl"><div class="ts-wrap">
+        <table><thead><tr><th>Nome</th><th>Telefone</th><th>Email</th><th>Tipo</th><th>Origem</th><th>Data</th><th>Status</th><th>Obs.</th><th></th></tr></thead>
+        <tbody id="leads-body"></tbody></table>
+      </div></div>
+      <div class="lc" id="leads-cards"></div>
+    </div>
+
+    <!-- ══ KANBAN ══ -->
+    <div class="pp" id="pp-kanban">
+      <div class="sec-hd">
+        <div><div class="sec-ttl">🗂️ Tarefas & Demandas</div><div class="sec-sub">Organização de criativos, campanhas e prioridades</div></div>
+        <button class="btn btn-dark btn-sm" onclick="openAddTask()">+ Nova Tarefa</button>
+      </div>
+      <div class="kb-board">
+        <div class="kb-col">
+          <div class="kb-col-hd">
+            <div class="kb-col-ttl">🔴 Urgente <span class="kb-count" id="kc-urg">0</span></div>
+            <button class="kb-add" onclick="openAddTask('urgente')">+</button>
+          </div>
+          <div class="kb-cards" id="kb-urgente" ondragover="event.preventDefault()" ondrop="dropCard(event,'urgente')"></div>
+        </div>
+        <div class="kb-col">
+          <div class="kb-col-hd">
+            <div class="kb-col-ttl">📝 A Fazer <span class="kb-count" id="kc-fazer">0</span></div>
+            <button class="kb-add" onclick="openAddTask('a_fazer')">+</button>
+          </div>
+          <div class="kb-cards" id="kb-a_fazer" ondragover="event.preventDefault()" ondrop="dropCard(event,'a_fazer')"></div>
+        </div>
+        <div class="kb-col">
+          <div class="kb-col-hd">
+            <div class="kb-col-ttl">⚙️ Em Produção <span class="kb-count" id="kc-prod">0</span></div>
+            <button class="kb-add" onclick="openAddTask('producao')">+</button>
+          </div>
+          <div class="kb-cards" id="kb-producao" ondragover="event.preventDefault()" ondrop="dropCard(event,'producao')"></div>
+        </div>
+        <div class="kb-col">
+          <div class="kb-col-hd">
+            <div class="kb-col-ttl">✅ Feito <span class="kb-count" id="kc-feito">0</span></div>
+            <button class="kb-add" onclick="openAddTask('feito')">+</button>
+          </div>
+          <div class="kb-cards" id="kb-feito" ondragover="event.preventDefault()" ondrop="dropCard(event,'feito')"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ IMPORTAR ══ -->
+    <div class="pp" id="pp-import">
+      <div class="sec-hd"><div><div class="sec-ttl">⬆️ Atualizar Dados</div><div class="sec-sub">Importe o relatório do Meta Ads ou insira manualmente</div></div></div>
+      <div class="upz" onclick="document.getElementById('csv-in').click()"
+        ondragover="event.preventDefault();this.classList.add('dov')"
+        ondragleave="this.classList.remove('dov')"
+        ondrop="dropCSV(event)">
+        <div style="font-size:2rem;margin-bottom:8px">📂</div>
+        <div style="font-size:.86rem;font-weight:700;margin-bottom:4px">Arraste o CSV ou toque para selecionar</div>
+        <div style="font-size:.7rem;color:var(--ink3)">Meta Ads → Relatórios → Por Dia → Exportar CSV</div>
+        <div class="up-fmt">Colunas: Data | Valor gasto | Impressões | Cliques | Leads | Tipo (fixo/latam) | Vendas</div>
+      </div>
+      <input type="file" id="csv-in" accept=".csv" style="display:none" onchange="handleCSV(this)">
+      <div id="csv-ok" style="margin-top:12px;font-size:.8rem;color:var(--green);font-weight:600"></div>
+      <div class="cc" style="margin-top:0">
+        <div class="sec-ttl" style="margin-bottom:12px">Como exportar do Meta Ads</div>
+        <ol style="display:flex;flex-direction:column;gap:9px;padding-left:16px;color:var(--ink2);font-size:.78rem;line-height:1.6">
+          <li>Acesse <strong>Gerenciador → Campanhas</strong></li>
           <li>Clique em <strong>Relatórios → Exportar relatório de tabela</strong></li>
           <li>Selecione o período e marque <strong>Detalhamento por dia</strong></li>
           <li>Garanta as colunas: <em>Valor gasto, Impressões, Cliques, Resultados</em></li>
@@ -621,318 +567,456 @@ tbody tr:hover td{background:var(--bg);}
       </div>
     </div>
 
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ══ MODAIS ══ -->
+
+<!-- Inserir Dia -->
+<div class="mo" id="mo-day">
+  <div class="mo-box">
+    <div class="mo-ttl">Inserir Dados do Dia</div>
+    <div class="mo-sub">Preencha com os dados do Gerenciador de Anúncios</div>
+    <div class="fg">
+      <div style="grid-column:1/-1"><label>Data</label><input type="date" id="d-data"></div>
+      <div><label>Mês</label><select id="d-mes"><option value="jan">Janeiro</option><option value="fev">Fevereiro</option><option value="mar">Março</option><option value="abr">Abril</option><option value="mai">Maio</option><option value="jun">Junho</option></select></div>
+      <div><label>Investimento (R$)</label><input type="number" id="d-inv" placeholder="Ex: 320"></div>
+      <div><label>Impressões</label><input type="number" id="d-imp" placeholder="Ex: 12000"></div>
+      <div><label>Cliques no Link</label><input type="number" id="d-cli" placeholder="Ex: 210"></div>
+      <div><label>Leads Totais</label><input type="number" id="d-lea" placeholder="Ex: 14"></div>
+      <div><label>CTR % (ex: 1.8)</label><input type="number" id="d-ctr" step="0.01" placeholder="Ex: 1.8"></div>
+      <div><label>CPC (R$)</label><input type="number" id="d-cpc" step="0.01" placeholder="Ex: 1.40"></div>
+      <div><label>CPM (R$)</label><input type="number" id="d-cpm" step="0.01" placeholder="Ex: 24.50"></div>
+      <div><label>Frequência</label><input type="number" id="d-freq" step="0.01" placeholder="Ex: 1.05"></div>
+      <div><label>Gancho Inicial % (ex: 38)</label><input type="number" id="d-gancho" step="0.1" placeholder="Ex: 38"></div>
+      <div><label>Retenção 50% (ex: 22)</label><input type="number" id="d-r50" step="0.1" placeholder="Ex: 22"></div>
+      <div><label>Retenção 75% (ex: 14)</label><input type="number" id="d-r75" step="0.1" placeholder="Ex: 14"></div>
+      <div><label>Retenção 95% (ex: 8)</label><input type="number" id="d-r95" step="0.1" placeholder="Ex: 8"></div>
+      <div><label>Leads — Imóvel Fixo</label><input type="number" id="d-fixo" placeholder="Ex: 8"></div>
+      <div><label>Leads — LATAM</label><input type="number" id="d-lanc" placeholder="Ex: 6"></div>
+      <div><label>Invest. Fixo (R$)</label><input type="number" id="d-if" placeholder="Ex: 180"></div>
+      <div><label>Invest. LATAM (R$)</label><input type="number" id="d-il" placeholder="Ex: 140"></div>
+      <div><label>Views LP (LATAM)</label><input type="number" id="d-vlp" placeholder="Ex: 180"></div>
+      <div><label>Vendas do dia</label><input type="number" id="d-ven" placeholder="Ex: 1"></div>
+      <div><label>Grupo WhatsApp (LATAM)</label><input type="number" id="d-grp" placeholder="Ex: 80"></div>
+      <div><label>Presença na Live (LATAM)</label><input type="number" id="d-live" placeholder="Ex: 45"></div>
+    </div>
+    <div class="mo-act"><button class="btn btn-ghost" onclick="closeMo('mo-day')">Cancelar</button><button class="btn btn-dark" onclick="saveDay()">Salvar →</button></div>
   </div>
 </div>
 
-<!-- MODALS -->
-<div class="modal-overlay" id="modal-day">
-  <div class="modal">
-    <div class="modal-title">Inserir Dados do Dia</div>
-    <div class="modal-sub">Preencha com os dados do Gerenciador de Anúncios</div>
-    <div class="form-grid">
-      <div class="form-group" style="grid-column:1/-1"><label>Data</label><input type="date" id="d-data"></div>
-      <div class="form-group"><label>Mês</label><select id="d-mes"><option value="jan">Janeiro</option><option value="fev">Fevereiro</option><option value="mar">Março</option><option value="abr">Abril</option><option value="mai">Maio</option><option value="jun">Junho</option></select></div>
-      <div class="form-group"><label>Investimento (R$)</label><input type="number" id="d-invest" placeholder="Ex: 320"></div>
-      <div class="form-group"><label>Impressões</label><input type="number" id="d-imp" placeholder="Ex: 12000"></div>
-      <div class="form-group"><label>Cliques</label><input type="number" id="d-cli" placeholder="Ex: 210"></div>
-      <div class="form-group"><label>Leads Totais</label><input type="number" id="d-lea" placeholder="Ex: 14"></div>
-      <div class="form-group"><label>Leads — Fixo</label><input type="number" id="d-fixo" placeholder="Ex: 8"></div>
-      <div class="form-group"><label>Leads — Lançamento</label><input type="number" id="d-lanc" placeholder="Ex: 6"></div>
-      <div class="form-group"><label>Invest. Fixo (R$)</label><input type="number" id="d-i-fixo" placeholder="Ex: 180"></div>
-      <div class="form-group"><label>Invest. Lançamento (R$)</label><input type="number" id="d-i-lanc" placeholder="Ex: 140"></div>
-      <div class="form-group" style="grid-column:1/-1"><label>Vendas do dia</label><input type="number" id="d-vendas" placeholder="Ex: 1"></div>
-      <div class="form-group"><label>Grupo WhatsApp (LATAM)</label><input type="number" id="d-grp" placeholder="Ex: 80"></div>
-      <div class="form-group"><label>Presença na Live (LATAM)</label><input type="number" id="d-live" placeholder="Ex: 45"></div>
+<!-- Adicionar Lead -->
+<div class="mo" id="mo-lead">
+  <div class="mo-box">
+    <div class="mo-ttl">Adicionar Lead</div>
+    <div class="mo-sub">Registre um novo lead captado</div>
+    <div class="fg">
+      <div><label>Nome</label><input type="text" id="l-nm" placeholder="Nome completo"></div>
+      <div><label>Telefone</label><input type="tel" id="l-tel" placeholder="(11) 99999-9999"></div>
+      <div style="grid-column:1/-1"><label>Email</label><input type="email" id="l-em" placeholder="email@exemplo.com"></div>
+      <div><label>Tipo de Interesse</label><select id="l-tipo"><option value="fixo">Imóvel Fixo</option><option value="latam">Lançamento LATAM</option></select></div>
+      <div><label>Origem</label><select id="l-ori"><option>Formulário Meta</option><option>Landing Page</option><option>WhatsApp</option><option>Indicação</option><option>Outro</option></select></div>
+      <div><label>Status</label><select id="l-sts"><option value="quente">🔴 Quente</option><option value="morno">🟠 Morno</option><option value="frio" selected>🔵 Frio</option><option value="vendido">🟢 Vendido</option><option value="invalido">⚫ Inválido</option></select></div>
+      <div><label>Data</label><input type="date" id="l-dt"></div>
+      <div style="grid-column:1/-1"><label>Observações</label><input type="text" id="l-obs" placeholder="Ex: 2 quartos, orçamento 500k, quer investir em SC"></div>
     </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal('modal-day')">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveDay()">Salvar →</button>
-    </div>
+    <div class="mo-act"><button class="btn btn-ghost" onclick="closeMo('mo-lead')">Cancelar</button><button class="btn btn-dark" onclick="saveLead()">Salvar →</button></div>
   </div>
 </div>
 
-<div class="modal-overlay" id="modal-lead">
-  <div class="modal">
-    <div class="modal-title">Adicionar Lead</div>
-    <div class="modal-sub">Registre um novo lead captado</div>
-    <div class="form-grid">
-      <div class="form-group"><label>Nome</label><input type="text" id="l-nome" placeholder="Nome"></div>
-      <div class="form-group"><label>Telefone</label><input type="tel" id="l-tel" placeholder="(11) 99999-9999"></div>
-      <div class="form-group" style="grid-column:1/-1"><label>Email</label><input type="email" id="l-email" placeholder="email@exemplo.com"></div>
-      <div class="form-group"><label>Tipo de Interesse</label><select id="l-tipo"><option value="fixo">Imóvel Fixo</option><option value="lancamento">Lançamento América Latina</option></select></div>
-      <div class="form-group"><label>Origem</label><select id="l-origem"><option>Formulário Meta</option><option>Site</option><option>WhatsApp</option><option>Indicação</option><option>Outro</option></select></div>
-      <div class="form-group"><label>Status</label><select id="l-status"><option value="quente">🔴 Quente</option><option value="morno">🟠 Morno</option><option value="frio" selected>🔵 Frio</option><option value="vendido">🟢 Vendido</option><option value="invalido">⚫ Inválido</option></select></div>
-      <div class="form-group"><label>Data</label><input type="date" id="l-data"></div>
-      <div class="form-group" style="grid-column:1/-1"><label>Observações</label><input type="text" id="l-obs" placeholder="Ex: 2 quartos, orçamento 500k"></div>
+<!-- Adicionar Criativo -->
+<div class="mo" id="mo-cri">
+  <div class="mo-box">
+    <div class="mo-ttl">Adicionar Anúncio / Criativo</div>
+    <div class="mo-sub">Registre a performance de um criativo ou conjunto</div>
+    <div class="fg">
+      <div style="grid-column:1/-1"><label>Nome</label><input type="text" id="c-nm" placeholder="Ex: Vídeo Moto — Apt Vista Mar"></div>
+      <div><label>Tipo</label><select id="c-tp"><option value="fixo">Imóvel Fixo</option><option value="latam">LATAM</option></select></div>
+      <div><label>Formato</label><select id="c-fmt"><option>Vídeo Feed</option><option>Reels</option><option>Stories</option><option>Carrossel</option><option>Imagem</option></select></div>
+      <div><label>Leads</label><input type="number" id="c-lea" placeholder="Ex: 42"></div>
+      <div><label>Investimento (R$)</label><input type="number" id="c-inv" placeholder="Ex: 980"></div>
+      <div><label>CTR % (ex: 1.8)</label><input type="number" id="c-ctr" step="0.01" placeholder="Ex: 1.8"></div>
+      <div><label>Gancho % (ex: 38)</label><input type="number" id="c-gan" step="0.1" placeholder="Ex: 38"></div>
+      <div><label>Vendas</label><input type="number" id="c-ven" placeholder="Ex: 3"></div>
+      <div><label>Status</label><select id="c-sts"><option value="ativo">Ativo</option><option value="pausado">Pausado</option><option value="otimizar">Otimizar</option></select></div>
     </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal('modal-lead')">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveLead()">Salvar →</button>
-    </div>
+    <div class="mo-act"><button class="btn btn-ghost" onclick="closeMo('mo-cri')">Cancelar</button><button class="btn btn-dark" onclick="saveCri()">Salvar →</button></div>
   </div>
 </div>
 
-<div class="modal-overlay" id="modal-criativo">
-  <div class="modal">
-    <div class="modal-title">Adicionar Criativo</div>
-    <div class="modal-sub">Registre a performance de um criativo ou conjunto</div>
-    <div class="form-grid">
-      <div class="form-group" style="grid-column:1/-1"><label>Nome</label><input type="text" id="c-nome" placeholder="Ex: Stories — Apt Vista Mar"></div>
-      <div class="form-group"><label>Tipo</label><select id="c-tipo"><option value="fixo">Imóvel Fixo</option><option value="lancamento">Lançamento</option></select></div>
-      <div class="form-group"><label>Formato</label><select id="c-formato"><option>Feed Imagem</option><option>Feed Carrossel</option><option>Stories</option><option>Reels</option></select></div>
-      <div class="form-group"><label>Leads</label><input type="number" id="c-leads" placeholder="Ex: 42"></div>
-      <div class="form-group"><label>Investimento (R$)</label><input type="number" id="c-invest" placeholder="Ex: 980"></div>
-      <div class="form-group"><label>Vendas</label><input type="number" id="c-vendas" placeholder="Ex: 3"></div>
-      <div class="form-group"><label>Status</label><select id="c-status"><option value="ativo">Ativo</option><option value="pausado">Pausado</option><option value="otimizar">Otimizar</option></select></div>
+<!-- Adicionar Tarefa Kanban -->
+<div class="mo" id="mo-task">
+  <div class="mo-box">
+    <div class="mo-ttl">Nova Tarefa</div>
+    <div class="mo-sub">Adicione uma tarefa, criativo ou demanda</div>
+    <div class="fg">
+      <div style="grid-column:1/-1"><label>Título</label><input type="text" id="tk-ttl" placeholder="Ex: Criar vídeo Stories — Apartamento vista mar"></div>
+      <div><label>Tipo</label><select id="tk-tp">
+        <option value="criativo">🎨 Criativo</option>
+        <option value="campanha">📊 Campanha</option>
+        <option value="roteiro">📝 Roteiro</option>
+        <option value="urgente">🚨 Urgente</option>
+      </select></div>
+      <div><label>Coluna</label><select id="tk-col">
+        <option value="urgente">🔴 Urgente</option>
+        <option value="a_fazer" selected>📝 A Fazer</option>
+        <option value="producao">⚙️ Em Produção</option>
+        <option value="feito">✅ Feito</option>
+      </select></div>
+      <div style="grid-column:1/-1"><label>Detalhes (opcional)</label><textarea id="tk-det" rows="2" placeholder="Ex: Usar música eletrônica, mostrar vista do mar, gancho: você sabia que pode morar em SC pagando menos que aluguel?"></textarea></div>
     </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal('modal-criativo')">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveCriativo()">Salvar →</button>
-    </div>
+    <div class="mo-act"><button class="btn btn-ghost" onclick="closeMo('mo-task')">Cancelar</button><button class="btn btn-dark" onclick="saveTask()">Adicionar →</button></div>
   </div>
 </div>
 
 <script>
-const MONTHS=['jan','fev','mar','abr','mai','jun'];
+const MNS=['jan','fev','mar','abr','mai','jun'];
 const MN={jan:'Janeiro',fev:'Fevereiro',mar:'Março',abr:'Abril',mai:'Maio',jun:'Junho'};
-let S={month:'jan',page:'overview',days:{jan:[],fev:[],mar:[],abr:[],mai:[],jun:[]},leads:[],leadFilter:'todos'};
+const SL={quente:'🔴 Quente',morno:'🟠 Morno',frio:'🔵 Frio',vendido:'🟢 Vendido',invalido:'⚫ Inválido'};
+const TL={criativo:'🎨 Criativo',campanha:'📊 Campanha',roteiro:'📝 Roteiro',urgente:'🚨 Urgente'};
+
+let S={
+  month:'jan',
+  days:{jan:[],fev:[],mar:[],abr:[],mai:[],jun:[]},
+  leads:[],
+  lf:'todos',
+  tasks:{urgente:[],a_fazer:[],producao:[],feito:[]},
+  dragCard:null
+};
 
 // Demo data
 S.days.jan=[
-  {data:'2025-01-06',invest:280,imp:8200,cli:145,lea:10,fixo:6,lanc:4,iF:160,iL:120,vendas:1},
-  {data:'2025-01-07',invest:310,imp:9500,cli:168,lea:13,fixo:8,lanc:5,iF:180,iL:130,vendas:0},
-  {data:'2025-01-08',invest:290,imp:8800,cli:152,lea:11,fixo:7,lanc:4,iF:165,iL:125,vendas:1},
-  {data:'2025-01-09',invest:340,imp:10200,cli:188,lea:15,fixo:9,lanc:6,iF:200,iL:140,vendas:0},
-  {data:'2025-01-10',invest:270,imp:7900,cli:130,lea:9,fixo:5,lanc:4,iF:150,iL:120,vendas:2},
-  {data:'2025-01-13',invest:380,imp:11500,cli:210,lea:18,fixo:11,lanc:7,iF:220,iL:160,vendas:1},
-  {data:'2025-01-14',invest:320,imp:9800,cli:175,lea:14,fixo:8,lanc:6,iF:185,iL:135,vendas:0},
-  {data:'2025-01-15',invest:410,imp:12400,cli:228,lea:19,fixo:12,lanc:7,iF:240,iL:170,vendas:2},
-  {data:'2025-01-16',invest:355,imp:10700,cli:192,lea:16,fixo:10,lanc:6,iF:205,iL:150,vendas:1},
-  {data:'2025-01-17',invest:285,imp:8600,cli:148,lea:10,fixo:6,lanc:4,iF:160,iL:125,vendas:0},
-  {data:'2025-01-20',invest:430,imp:13100,cli:240,lea:21,fixo:13,lanc:8,iF:255,iL:175,vendas:1},
-  {data:'2025-01-21',invest:390,imp:11800,cli:215,lea:17,fixo:10,lanc:7,iF:225,iL:165,vendas:0},
+  {data:'2025-01-06',inv:280,imp:8200,cli:145,lea:10,ctr:1.77,cpc:1.93,cpm:34.1,freq:1.02,gancho:41,r50:24,r75:15,r95:8,fixo:6,lanc:4,iF:160,iL:120,vlp:130,ven:1,grp:0,live:0},
+  {data:'2025-01-07',inv:310,imp:9500,cli:168,lea:13,ctr:1.77,cpc:1.85,cpm:32.6,freq:1.03,gancho:38,r50:22,r75:13,r95:7,fixo:8,lanc:5,iF:180,iL:130,vlp:158,ven:0,grp:0,live:0},
+  {data:'2025-01-08',inv:290,imp:8800,cli:152,lea:11,ctr:1.73,cpc:1.91,cpm:32.9,freq:1.02,gancho:36,r50:21,r75:12,r95:6,fixo:7,lanc:4,iF:165,iL:125,vlp:140,ven:1,grp:0,live:0},
+  {data:'2025-01-09',inv:340,imp:10200,cli:188,lea:15,ctr:1.84,cpc:1.81,cpm:33.3,freq:1.03,gancho:40,r50:23,r75:14,r95:7,fixo:9,lanc:6,iF:200,iL:140,vlp:185,ven:0,grp:0,live:0},
+  {data:'2025-01-10',inv:270,imp:7900,cli:130,lea:9,ctr:1.65,cpc:2.08,cpm:34.2,freq:1.02,gancho:35,r50:20,r75:11,r95:5,fixo:5,lanc:4,iF:150,iL:120,vlp:126,ven:2,grp:0,live:0},
+  {data:'2025-01-13',inv:380,imp:11500,cli:210,lea:18,ctr:1.83,cpc:1.81,cpm:33.0,freq:1.04,gancho:42,r50:25,r75:16,r95:9,fixo:11,lanc:7,iF:220,iL:160,vlp:205,ven:1,grp:0,live:0},
+  {data:'2025-01-14',inv:320,imp:9800,cli:175,lea:14,ctr:1.79,cpc:1.83,cpm:32.6,freq:1.03,gancho:39,r50:23,r75:14,r95:7,fixo:8,lanc:6,iF:185,iL:135,vlp:168,ven:0,grp:0,live:0},
+  {data:'2025-01-15',inv:410,imp:12400,cli:228,lea:19,ctr:1.84,cpc:1.80,cpm:33.1,freq:1.04,gancho:43,r50:26,r75:17,r95:9,fixo:12,lanc:7,iF:240,iL:170,vlp:220,ven:2,grp:0,live:0},
+  {data:'2025-01-16',inv:355,imp:10700,cli:192,lea:16,ctr:1.79,cpc:1.85,cpm:33.2,freq:1.03,gancho:40,r50:24,r75:15,r95:8,fixo:10,lanc:6,iF:205,iL:150,vlp:188,ven:1,grp:0,live:0},
+  {data:'2025-01-17',inv:285,imp:8600,cli:148,lea:10,ctr:1.72,cpc:1.93,cpm:33.1,freq:1.02,gancho:36,r50:21,r75:12,r95:6,fixo:6,lanc:4,iF:160,iL:125,vlp:144,ven:0,grp:0,live:0},
+  {data:'2025-01-20',inv:430,imp:13100,cli:240,lea:21,ctr:1.83,cpc:1.79,cpm:32.8,freq:1.05,gancho:44,r50:27,r75:17,r95:10,fixo:13,lanc:8,iF:255,iL:175,vlp:232,ven:1,grp:0,live:0},
+  {data:'2025-01-21',inv:390,imp:11800,cli:215,lea:17,ctr:1.82,cpc:1.81,cpm:33.0,freq:1.04,gancho:41,r50:25,r75:16,r95:8,fixo:10,lanc:7,iF:225,iL:165,vlp:208,ven:0,grp:0,live:0},
 ];
 S.leads=[
-  {nome:'Carlos Mendes',tel:'(11) 99821-3040',email:'carlos@gmail.com',tipo:'fixo',origem:'Formulário Meta',data:'2025-01-08',status:'quente',obs:'Busca 3 quartos, Zona Sul'},
-  {nome:'Ana Paula Silva',tel:'(21) 98744-2211',email:'anapaula@hotmail.com',tipo:'lancamento',origem:'Site',data:'2025-01-10',status:'vendido',obs:'Comprou Unidade 402'},
-  {nome:'Roberto Faria',tel:'(11) 97632-8812',email:'roberto.f@gmail.com',tipo:'fixo',origem:'Formulário Meta',data:'2025-01-13',status:'morno',obs:'Precisa financiamento'},
-  {nome:'Juliana Costa',tel:'(31) 99211-5544',email:'jucosta@gmail.com',tipo:'lancamento',origem:'WhatsApp',data:'2025-01-15',status:'frio',obs:'Só pesquisando'},
-  {nome:'Marcos Pereira',tel:'(11) 98833-6677',email:'marcos.p@yahoo.com',tipo:'fixo',origem:'Formulário Meta',data:'2025-01-16',status:'quente',obs:'Quer agendar visita'},
+  {nome:'Carlos Mendes',tel:'(11) 99821-3040',email:'carlos@gmail.com',tipo:'fixo',ori:'Formulário Meta',dt:'2025-01-08',sts:'quente',obs:'Busca 3 quartos, Zona Sul'},
+  {nome:'Ana Paula Silva',tel:'(21) 98744-2211',email:'anapaula@hotmail.com',tipo:'latam',ori:'Landing Page',dt:'2025-01-10',sts:'vendido',obs:'Comprou Unidade 402'},
+  {nome:'Roberto Faria',tel:'(11) 97632-8812',email:'roberto.f@gmail.com',tipo:'fixo',ori:'Formulário Meta',dt:'2025-01-13',sts:'morno',obs:'Precisa financiamento'},
+  {nome:'Juliana Costa',tel:'(31) 99211-5544',email:'jucosta@gmail.com',tipo:'latam',ori:'WhatsApp',dt:'2025-01-15',sts:'frio',obs:'Só pesquisando'},
+  {nome:'Marcos Pereira',tel:'(11) 98833-6677',email:'marcos.p@yahoo.com',tipo:'fixo',ori:'Formulário Meta',dt:'2025-01-16',sts:'quente',obs:'Quer agendar visita'},
+];
+S.tasks.a_fazer=[
+  {id:1,ttl:'Criar imagem carrossel — Apt Balneário',tp:'criativo',det:'Testar formato estático nos conjuntos que estão com CPL alto'},
+  {id:2,ttl:'Roteiro vídeo Stories — investidor',tp:'roteiro',det:'Gancho: "Você sabe quanto rende 500k investido em imóvel em SC?"'},
+];
+S.tasks.urgente=[
+  {id:3,ttl:'Verificar leads sem resposta no CRM',tp:'urgente',det:'Tem leads parados há mais de 48h no Imobilead'},
 ];
 
-function navTo(page,el,mob=false){
+// ── NAVIGATION ──
+function go(page,el,mob=false){
   S.page=page;
-  document.querySelectorAll('.sidebar .nav-item').forEach(n=>n.classList.remove('active'));
-  document.querySelectorAll('.bnav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.sidebar .ni').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.bni').forEach(n=>n.classList.remove('active'));
   el.classList.add('active');
-  if(!mob){const b=document.querySelector(`.bnav-item[data-page="${page}"]`);if(b)b.classList.add('active');}
-  document.querySelectorAll('.page-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panel-'+page).classList.add('active');
-  const T={overview:'Dashboard',daily:'Visão Diária',criativos:'Anúncios',fixo:'Tráfego Fixo',latam:'Lançamento LATAM',leads:'Leads',import:'Atualizar Dados'};
-  document.getElementById('page-title').textContent=T[page]||page;
+  if(!mob){const b=document.querySelector(`.bni[data-p="${page}"]`);if(b)b.classList.add('active');}
+  document.querySelectorAll('.pp').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pp-'+page).classList.add('active');
+  const T={overview:'Dashboard',daily:'Visão Diária',fixo:'Tráfego Fixo',latam:'Lançamento LATAM',anuncios:'Anúncios',leads:'Leads',kanban:'Tarefas',import:'Atualizar Dados'};
+  document.getElementById('pg-title').textContent=T[page]||page;
   render();window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function setMonth(m,el){
+function setM(m,el){
   S.month=m;
-  document.querySelectorAll('#month-tabs .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#mtabs .tab').forEach(t=>t.classList.remove('active'));
   el.classList.add('active');
-  document.getElementById('month-label').textContent=MN[m];
+  document.getElementById('m-lbl').textContent=MN[m];
   render();
 }
 
+// ── UTILS ──
 const fmt=n=>(+n||0).toLocaleString('pt-BR');
 const fmtR=n=>'R$ '+Math.round(+n||0).toLocaleString('pt-BR');
+const fmtP=n=>n>0?(+n).toFixed(1)+'%':'—%';
 const fmtD=iso=>{if(!iso)return'—';const[y,m,d]=iso.split('-');return`${d}/${m}/${y}`;};
-const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+const S2=id=>document.getElementById(id);
+const set=(id,v)=>{const e=S2(id);if(e)e.textContent=v;};
 function getDays(m){return S.days[m]||[];}
-function sum(days){return days.reduce((a,d)=>({invest:a.invest+(+d.invest||0),imp:a.imp+(+d.imp||0),cli:a.cli+(+d.cli||0),lea:a.lea+(+d.lea||0),fixo:a.fixo+(+d.fixo||0),lanc:a.lanc+(+d.lanc||0),iF:a.iF+(+d.iF||0),iL:a.iL+(+d.iL||0),vendas:a.vendas+(+d.vendas||0),grp:a.grp+(+d.grp||0),live:a.live+(+d.live||0)}),{invest:0,imp:0,cli:0,lea:0,fixo:0,lanc:0,iF:0,iL:0,vendas:0,grp:0,live:0});}
-
-function render(){rToday();rKPIs();rBars();rFunnel();rDailyTable();rTipos();rLeads();rSummary();}
-
-function rSummary(){
-  const d=getDays(S.month),c=sum(d);
-  const el=document.getElementById('summary-text');
-  if(!c.lea){el.textContent='Nenhum dado inserido ainda. Clique em "+ Inserir hoje" para começar.';return;}
-  const cpl=c.lea>0?Math.round(c.invest/c.lea):0;
-  const bestDay=d.reduce((a,b)=>(+b.lea||0)>(+a.lea||0)?b:a,d[0]);
-  const bestDayStr=bestDay?fmtD(bestDay.data):'—';
-  const conv=c.lea>0?((c.vendas/c.lea)*100).toFixed(1):0;
-  el.textContent=`Este mês você investiu ${fmtR(c.invest)}, gerou ${fmt(c.lea)} leads a ${fmtR(cpl)} cada. Melhor dia: ${bestDayStr} com ${bestDay?.lea||0} leads. Conversão atual: ${conv}%. ${c.vendas>0?`${c.vendas} venda${c.vendas>1?'s':''} realizada${c.vendas>1?'s':''}.`:'Nenhuma venda registrada ainda.'}`;
+function sum(days){
+  return days.reduce((a,d)=>({
+    inv:a.inv+(+d.inv||0),imp:a.imp+(+d.imp||0),cli:a.cli+(+d.cli||0),
+    lea:a.lea+(+d.lea||0),ven:a.ven+(+d.ven||0),
+    fixo:a.fixo+(+d.fixo||0),lanc:a.lanc+(+d.lanc||0),
+    iF:a.iF+(+d.iF||0),iL:a.iL+(+d.iL||0),
+    vlp:a.vlp+(+d.vlp||0),grp:a.grp+(+d.grp||0),live:a.live+(+d.live||0),
+    gancho_s:a.gancho_s+(+d.gancho||0),r50_s:a.r50_s+(+d.r50||0),
+    r75_s:a.r75_s+(+d.r75||0),r95_s:a.r95_s+(+d.r95||0),
+    ctr_s:a.ctr_s+(+d.ctr||0),cpc_s:a.cpc_s+(+d.cpc||0),
+    cpm_s:a.cpm_s+(+d.cpm||0),freq_s:a.freq_s+(+d.freq||0),n:a.n+1
+  }),{inv:0,imp:0,cli:0,lea:0,ven:0,fixo:0,lanc:0,iF:0,iL:0,vlp:0,grp:0,live:0,gancho_s:0,r50_s:0,r75_s:0,r95_s:0,ctr_s:0,cpc_s:0,cpm_s:0,freq_s:0,n:0});
 }
 
-function rCPLSemaforo(cpl){
-  const el=document.getElementById('cpl-semaforo');
-  const lbl=document.getElementById('cpl-label');
-  if(!cpl){el.style.display='none';return;}
-  el.style.display='inline-flex';
-  if(cpl<=40){el.className='cpl-badge cpl-green';lbl.textContent='CPL Ótimo ✓';}
-  else if(cpl<=70){el.className='cpl-badge cpl-yellow';lbl.textContent='CPL Atenção';}
-  else{el.className='cpl-badge cpl-red';lbl.textContent='CPL Alto ↑';}
-}
+// ── RENDER ──
+function render(){rToday();rKPIs();rBars();rFunnel();rDaily();rFixo();rLatam();rLeads();rKanban();}
 
 function rToday(){
   const now=new Date();
-  document.getElementById('today-date').textContent=now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+  S2('t-date').textContent=now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
   const iso=now.toISOString().slice(0,10);
   const t=getDays(S.month).find(d=>d.data===iso);
   if(t){
-    set('t-invest',fmtR(t.invest));set('t-leads',t.lea);
-    set('t-cpl',t.lea>0?fmtR(t.invest/t.lea):'R$ —');
-    set('t-conv',t.lea>0?((t.vendas/t.lea)*100).toFixed(1)+'%':'—%');
+    set('t-inv',fmtR(t.inv));set('t-lea',t.lea);
+    set('t-cpl',t.lea>0?fmtR(t.inv/t.lea):'R$ —');
+    set('t-con',t.lea>0?((t.ven/t.lea)*100).toFixed(1)+'%':'—%');
   }
 }
 
 function rKPIs(){
-  const d=getDays(S.month),c=sum(d);
-  const pi=MONTHS.indexOf(S.month),prev=pi>0?sum(getDays(MONTHS[pi-1])):null;
-  set('kpi-invest',fmtR(c.invest));set('kpi-leads',fmt(c.lea));
-  const cpl=c.lea>0?Math.round(c.invest/c.lea):0;
-  set('kpi-cpl',c.lea>0?fmtR(cpl):'R$ —');
-  rCPLSemaforo(cpl);
-  const conv=c.lea>0?((c.vendas/c.lea)*100).toFixed(1):'—';
-  set('kpi-conv',conv==='—'?'—%':conv+'%');set('kpi-vendas',c.vendas);
-  const pCpl=prev&&prev.lea>0?Math.round(prev.invest/prev.lea):0;
-  const pConv=prev&&prev.lea>0?+((prev.vendas/prev.lea)*100).toFixed(1):0;
-  delta('d-invest',c.invest,prev?.invest||0,false);delta('d-leads',c.lea,prev?.lea||0,false);
-  delta('d-cpl',cpl,pCpl,true);delta('d-conv',parseFloat(conv)||0,pConv,false);delta('d-vendas',c.vendas,prev?.vendas||0,false);
+  const days=getDays(S.month),c=sum(days);
+  const pi=MNS.indexOf(S.month),prev=pi>0?sum(getDays(MNS[pi-1])):null;
+  const cpl=c.lea>0?Math.round(c.inv/c.lea):0;
+  const conv=c.lea>0?((c.ven/c.lea)*100).toFixed(1):'—';
+  set('k-inv',fmtR(c.inv));set('k-lea',fmt(c.lea));
+  set('k-cpl',c.lea>0?fmtR(cpl):'R$ —');
+  set('k-con',conv==='—'?'—%':conv+'%');set('k-ven',c.ven);
+  // CPL semaphore
+  const sem=S2('cpl-sem'),lbl=S2('cpl-lbl');
+  if(cpl>0){sem.style.display='inline-flex';if(cpl<=40){sem.className='cpl-sem cpl-g';lbl.textContent='Custo Ótimo ✓';}else if(cpl<=70){sem.className='cpl-sem cpl-y';lbl.textContent='Custo Atenção';}else{sem.className='cpl-sem cpl-r';lbl.textContent='Custo Alto ↑';}}else{sem.style.display='none';}
+  setDelta('d-inv',c.inv,prev?.inv||0,false);setDelta('d-lea',c.lea,prev?.lea||0,false);
+  setDelta('d-cpl',cpl,prev&&prev.lea>0?Math.round(prev.inv/prev.lea):0,true);
+  setDelta('d-con',parseFloat(conv)||0,prev&&prev.lea>0?+((prev.ven/prev.lea)*100).toFixed(1):0,false);
+  setDelta('d-ven',c.ven,prev?.ven||0,false);
+  // Summary
+  const el=S2('sum-txt');
+  if(!c.lea){el.textContent='Nenhum dado inserido ainda. Clique em "+ Inserir hoje" para começar.';return;}
+  const bd=days.reduce((a,b)=>(+b.lea||0)>(+a.lea||0)?b:a,days[0]);
+  el.textContent=`Este mês você investiu ${fmtR(c.inv)}, gerou ${fmt(c.lea)} leads a ${fmtR(cpl)} cada. Melhor dia: ${fmtD(bd?.data)} com ${bd?.lea||0} leads. Conversão atual: ${conv}%. ${c.ven>0?c.ven+' venda'+(c.ven>1?'s':'')+' realizada'+(c.ven>1?'s':'')+'.':'Nenhuma venda registrada ainda.'}`;
 }
 
-function delta(id,cur,prv,inv){
-  const el=document.getElementById(id);if(!el)return;
-  if(!prv){el.textContent='— sem comparação';el.className='kpi-delta delta-neutral';return;}
+function setDelta(id,cur,prv,inv){
+  const el=S2(id);if(!el)return;
+  if(!prv){el.textContent='— sem comparação';el.className='delta d-n';return;}
   const p=((cur-prv)/prv*100).toFixed(0);
   const good=inv?p<0:p>0;
   el.textContent=(p>0?'↑ +':'↓ ')+Math.abs(p)+'% vs mês ant.';
-  el.className='kpi-delta '+(good?'delta-up':'delta-down');
+  el.className='delta '+(good?'d-up':'d-dn');
 }
 
 function rBars(){
-  const days=getDays(S.month),c=document.getElementById('daily-bars');
-  if(!days.length){c.innerHTML='<div style="color:var(--ink3);font-size:.75rem;margin:auto;text-align:center">Nenhum dado ainda.<br>Insira ou importe CSV.</div>';return;}
-  const maxI=Math.max(...days.map(d=>+d.invest),1),maxL=Math.max(...days.map(d=>+d.lea),1),h=130;
+  const days=getDays(S.month),c=S2('dbars');
+  if(!days.length){c.innerHTML='<div style="color:var(--ink3);font-size:.73rem;margin:auto;text-align:center">Sem dados ainda.</div>';return;}
+  const mI=Math.max(...days.map(d=>+d.inv),1),mL=Math.max(...days.map(d=>+d.lea),1),h=130;
   c.innerHTML=[...days].sort((a,b)=>a.data>b.data?1:-1).map(d=>{
-    const hi=Math.max((d.invest/maxI)*h,2),hl=Math.max((d.lea/maxL)*h,2),day=d.data?d.data.split('-')[2]:'?';
-    return`<div class="daily-bar-group"><div class="daily-bars"><div class="d-bar d-bar-invest" style="height:${hi}px" title="${fmtR(d.invest)}"></div><div class="d-bar d-bar-leads" style="height:${hl}px" title="${d.lea} leads"></div></div><div class="d-label">${day}</div></div>`;
+    const hi=Math.max((d.inv/mI)*h,2),hl=Math.max((d.lea/mL)*h,2),day=d.data?.split('-')[2]||'?';
+    return`<div class="bg"><div class="bbs"><div class="b b-inv" style="height:${hi}px" title="${fmtR(d.inv)}"></div><div class="b b-lea" style="height:${hl}px" title="${d.lea} leads"></div></div><div class="b-lbl">${day}</div></div>`;
   }).join('');
 }
 
 function rFunnel(){
-  const t=sum(getDays(S.month)),max=t.imp||1;
-  set('f-imp',fmt(t.imp));set('f-cli',fmt(t.cli));set('f-lea',fmt(t.lea));set('f-ven',fmt(t.vendas));
-  document.getElementById('ff-imp').style.width='100%';
-  ff('ff-cli','fp-cli',t.cli,max);ff('ff-lea','fp-lea',t.lea,max);ff('ff-ven','fp-ven',t.vendas,max,4);
+  const c=sum(getDays(S.month)),max=c.imp||1;
+  set('f-imp',fmt(c.imp));set('f-cli',fmt(c.cli));set('f-lea',fmt(c.lea));set('f-ven',fmt(c.ven));
+  S2('ff-imp').style.width='100%';
+  ff('ff-cli','fp-cli',c.cli,max);ff('ff-lea','fp-lea',c.lea,max);ff('ff-ven','fp-ven',c.ven,max,4);
 }
 function ff(bId,pId,val,max,min=0){
   const p=max>0?Math.max((val/max)*100,val>0?min:0):0;
-  document.getElementById(bId).style.width=p+'%';
-  const e=document.getElementById(pId);if(e)e.textContent=max>0&&val>0?((val/max)*100).toFixed(1)+'%':'—';
+  S2(bId).style.width=p+'%';
+  const e=S2(pId);if(e)e.textContent=max>0&&val>0?((val/max)*100).toFixed(1)+'%':'—';
 }
 
-function rDailyTable(){
-  const days=getDays(S.month),body=document.getElementById('daily-table-body');
-  if(!days.length){body.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--ink3);padding:24px">Nenhum dado inserido ainda.</td></tr>';return;}
+function rDaily(){
+  const days=getDays(S.month),body=S2('daily-body');
+  if(!days.length){body.innerHTML='<tr><td colspan="12" style="text-align:center;color:var(--ink3);padding:24px">Nenhum dado inserido ainda.</td></tr>';return;}
   body.innerHTML=[...days].sort((a,b)=>a.data>b.data?1:-1).map((d,i)=>{
-    const cpl=d.lea>0?fmtR(d.invest/d.lea):'—',conv=d.lea>0?((d.vendas/d.lea)*100).toFixed(1)+'%':'—';
-    return`<tr><td>${fmtD(d.data)}</td><td>${fmtR(d.invest)}</td><td>${fmt(d.imp)}</td><td>${fmt(d.cli)}</td><td><strong>${d.lea}</strong></td><td>${cpl}</td><td>${d.vendas}</td><td style="color:var(--green);font-weight:600">${conv}</td><td><button class="btn btn-ghost btn-sm" onclick="removeDay('${S.month}',${i})">🗑</button></td></tr>`;
+    const cpl=d.lea>0?fmtR(d.inv/d.lea):'—';
+    const conv=d.lea>0?((d.ven/d.lea)*100).toFixed(1)+'%':'—';
+    const formConv=d.cli>0?((d.lea/d.cli)*100).toFixed(1)+'%':'—';
+    return`<tr>
+      <td>${fmtD(d.data)}</td><td>${fmtR(d.inv)}</td><td>${fmt(d.imp)}</td>
+      <td>${fmt(d.cli)}</td><td>${fmtP(d.ctr)}</td><td>${d.cpc>0?'R$ '+(+d.cpc).toFixed(2):'—'}</td>
+      <td>${d.cpm>0?'R$ '+(+d.cpm).toFixed(2):'—'}</td>
+      <td><strong>${d.lea}</strong></td><td>${cpl}</td>
+      <td style="color:var(--blue);font-weight:600">${formConv}</td>
+      <td>${d.ven}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="rmDay('${S.month}',${i})">🗑</button></td>
+    </tr>`;
   }).join('');
 }
 
-function rTipos(){
+function rFixo(){
   const t=sum(getDays(S.month)),tot=t.lea||1;
-  // Fixo
-  set('tf-invest',fmtR(t.iF));set('tf-leads',fmt(t.fixo));set('tf-cpl',t.fixo>0?fmtR(t.iF/t.fixo):'R$ —');
-  set('tf-conv',t.fixo>0?((t.vendas*(t.fixo/tot)/t.fixo)*100).toFixed(1)+'%':'—%');
-  set('tf-vendas',Math.round(t.vendas*(t.fixo/tot)));set('tf-share',t.lea>0?((t.fixo/t.lea)*100).toFixed(0)+'%':'—%');
-  // Fixo funnel
-  set('ff-imp-f',fmt(t.imp));set('ff-lea-f',fmt(t.fixo));set('ff-ven-f',Math.round(t.vendas*(t.fixo/tot)));
+  const avg=n=>t.n>0?(n/t.n).toFixed(1):0;
+  set('tf-inv',fmtR(t.iF));set('tf-lea',fmt(t.fixo));
+  set('tf-cpl',t.fixo>0?fmtR(t.iF/t.fixo):'R$ —');
+  set('tf-con',t.fixo>0?((t.ven*(t.fixo/tot)/t.fixo)*100).toFixed(1)+'%':'—%');
+  set('tf-ven',Math.round(t.ven*(t.fixo/tot)));set('tf-shr',t.lea>0?((t.fixo/t.lea)*100).toFixed(0)+'%':'—%');
+  // Métricas vídeo
+  set('tf-gancho',t.n>0?avg(t.gancho_s)+'%':'—%');
+  set('tf-ret50',t.n>0?avg(t.r50_s)+'%':'—%');
+  set('tf-ret75',t.n>0?avg(t.r75_s)+'%':'—%');
+  set('tf-ret95',t.n>0?avg(t.r95_s)+'%':'—%');
+  set('tf-ctr',t.n>0?avg(t.ctr_s)+'%':'—%');
+  set('tf-cpc',t.n>0?'R$ '+avg(t.cpc_s):'R$ —');
+  set('tf-cpm',t.n>0?'R$ '+avg(t.cpm_s):'R$ —');
+  set('tf-freq',t.n>0?avg(t.freq_s):'—');
+  set('tf-cliques',fmt(t.cli));
+  set('tf-form-conv',t.cli>0?((t.fixo/t.cli)*100).toFixed(1)+'%':'—%');
+  set('tf-alcance',fmt(Math.round(t.imp*0.85)));
+  // Funil
   const mf=t.imp||1;
-  document.getElementById('ff-lea-fixo').style.width=Math.max((t.fixo/mf)*100,t.fixo>0?3:0)+'%';
-  document.getElementById('ff-ven-fixo').style.width=Math.max((Math.round(t.vendas*(t.fixo/tot))/mf)*100,t.vendas>0?1:0)+'%';
-  // LATAM
-  set('tl-invest',fmtR(t.iL));set('tl-leads',fmt(t.lanc));set('tl-cpl',t.lanc>0?fmtR(t.iL/t.lanc):'R$ —');
-  set('tl-conv',t.lanc>0?((t.vendas*(t.lanc/tot)/t.lanc)*100).toFixed(1)+'%':'—%');
-  set('tl-vendas',Math.round(t.vendas*(t.lanc/tot)));set('tl-share',t.lea>0?((t.lanc/t.lea)*100).toFixed(0)+'%':'—%');
-  // LATAM funnel
-  set('ff-imp-l',fmt(t.imp));set('ff-lea-l',fmt(t.lanc));set('ff-grp-l',fmt(t.grp));set('ff-live-l',fmt(t.live));set('ff-ven-l',Math.round(t.vendas*(t.lanc/tot)));
+  set('ffi-imp',fmt(t.imp));set('ffi-cli',fmt(t.cli));set('ffi-lea',fmt(t.fixo));set('ffi-ven',Math.round(t.ven*(t.fixo/tot)));
+  S2('ffi-cli-f').style.width=Math.max((t.cli/mf)*100,t.cli>0?3:0)+'%';
+  S2('ffi-lea-f').style.width=Math.max((t.fixo/mf)*100,t.fixo>0?2:0)+'%';
+  S2('ffi-ven-f').style.width=Math.max((Math.round(t.ven*(t.fixo/tot))/mf)*100,t.ven>0?1:0)+'%';
+}
+
+function rLatam(){
+  const t=sum(getDays(S.month)),tot=t.lea||1;
+  const avg=n=>t.n>0?(n/t.n).toFixed(1):0;
+  set('tl-inv',fmtR(t.iL));set('tl-lea',fmt(t.lanc));
+  set('tl-cpl',t.lanc>0?fmtR(t.iL/t.lanc):'R$ —');
+  set('tl-con',t.lanc>0?((t.ven*(t.lanc/tot)/t.lanc)*100).toFixed(1)+'%':'—%');
+  set('tl-ven',Math.round(t.ven*(t.lanc/tot)));set('tl-shr',t.lea>0?((t.lanc/t.lea)*100).toFixed(0)+'%':'—%');
+  set('tl-gancho',t.n>0?avg(t.gancho_s)+'%':'—%');
+  set('tl-ret50',t.n>0?avg(t.r50_s)+'%':'—%');
+  set('tl-ret75',t.n>0?avg(t.r75_s)+'%':'—%');
+  set('tl-ret95',t.n>0?avg(t.r95_s)+'%':'—%');
+  set('tl-ctr',t.n>0?avg(t.ctr_s)+'%':'—%');
+  set('tl-cpc',t.n>0?'R$ '+avg(t.cpc_s):'R$ —');
+  set('tl-vlp',fmt(t.vlp));
+  set('tl-cr',t.cli>0?((t.vlp/t.cli)*100).toFixed(1)+'%':'—%');
+  set('tl-grp',fmt(t.grp));set('tl-live',fmt(t.live));
+  set('tl-show',t.grp>0?((t.live/t.grp)*100).toFixed(1)+'%':'—%');
+  // Funil
   const ml=t.imp||1;
-  document.getElementById('ff-lea-latam').style.width=Math.max((t.lanc/ml)*100,t.lanc>0?3:0)+'%';
-  document.getElementById('ff-grp-latam').style.width=Math.max((t.grp/ml)*100,t.grp>0?3:0)+'%';
-  document.getElementById('ff-live-latam').style.width=Math.max((t.live/ml)*100,t.live>0?2:0)+'%';
-  document.getElementById('ff-ven-latam').style.width=Math.max((Math.round(t.vendas*(t.lanc/tot))/ml)*100,t.vendas>0?1:0)+'%';
+  set('ffl-imp',fmt(t.imp));set('ffl-cli',fmt(t.cli));set('ffl-lea',fmt(t.lanc));
+  set('ffl-grp',fmt(t.grp));set('ffl-live',fmt(t.live));set('ffl-ven',Math.round(t.ven*(t.lanc/tot)));
+  S2('ffl-cli-f').style.width=Math.max((t.cli/ml)*100,t.cli>0?3:0)+'%';
+  S2('ffl-lea-f').style.width=Math.max((t.lanc/ml)*100,t.lanc>0?2:0)+'%';
+  S2('ffl-grp-f').style.width=Math.max((t.grp/ml)*100,t.grp>0?2:0)+'%';
+  S2('ffl-live-f').style.width=Math.max((t.live/ml)*100,t.live>0?2:0)+'%';
+  S2('ffl-ven-f').style.width=Math.max((Math.round(t.ven*(t.lanc/tot))/ml)*100,t.ven>0?1:0)+'%';
 }
 
 function rLeads(){
-  const SL={quente:'🔴 Quente',morno:'🟠 Morno',frio:'🔵 Frio',vendido:'🟢 Vendido',invalido:'⚫ Inválido'};
   let leads=[...S.leads];
-  if(S.leadFilter!=='todos')leads=leads.filter(l=>l.status===S.leadFilter);
-  // Desktop
-  const body=document.getElementById('leads-body');
+  if(S.lf!=='todos')leads=leads.filter(l=>l.sts===S.lf);
+  const body=S2('leads-body');
   body.innerHTML=leads.length?leads.map((l,i)=>`<tr>
     <td><strong>${l.nome}</strong></td><td>${l.tel}</td><td style="color:var(--ink3)">${l.email}</td>
-    <td>${l.tipo==='fixo'?'<span class="tag tag-fixo">Fixo</span>':'<span class="tag tag-lanc">Lançamento</span>'}</td>
-    <td>${l.origem}</td><td>${fmtD(l.data)}</td>
-    <td><select class="status-select" onchange="updLead(${i},this.value)">${['quente','morno','frio','vendido','invalido'].map(s=>`<option value="${s}"${l.status===s?' selected':''}>${SL[s]}</option>`).join('')}</select></td>
-    <td style="color:var(--ink3);font-size:.72rem">${l.obs}</td>
-    <td><button class="btn btn-ghost btn-sm" onclick="rmLead(${i})">🗑</button></td>
+    <td>${l.tipo==='fixo'?'<span class="tag t-f">Fixo</span>':'<span class="tag t-l">LATAM</span>'}</td>
+    <td>${l.ori}</td><td>${fmtD(l.dt)}</td>
+    <td><select class="s-sel" onchange="updL(${i},this.value)">${['quente','morno','frio','vendido','invalido'].map(s=>`<option value="${s}"${l.sts===s?' selected':''}>${SL[s]}</option>`).join('')}</select></td>
+    <td style="color:var(--ink3);font-size:.7rem">${l.obs}</td>
+    <td><button class="btn btn-ghost btn-sm" onclick="rmL(${i})">🗑</button></td>
   </tr>`).join(''):'<tr><td colspan="9" style="text-align:center;color:var(--ink3);padding:24px">Nenhum lead encontrado.</td></tr>';
-  // Mobile cards
-  const cards=document.getElementById('leads-cards');
+  const cards=S2('leads-cards');
   cards.innerHTML=leads.length?leads.map((l,i)=>`
-    <div class="lead-card">
-      <div class="lead-card-top">
-        <div class="lead-card-name">${l.nome}</div>
-        <select class="status-select" style="font-size:.72rem" onchange="updLead(${i},this.value)">${['quente','morno','frio','vendido','invalido'].map(s=>`<option value="${s}"${l.status===s?' selected':''}>${SL[s]}</option>`).join('')}</select>
-      </div>
-      <div class="lead-card-row">📱 ${l.tel} &nbsp;·&nbsp; ✉️ ${l.email}</div>
-      <div class="lead-card-row">
-        ${l.tipo==='fixo'?'<span class="tag tag-fixo">Fixo</span>':'<span class="tag tag-lanc">Lançamento</span>'}
-        &nbsp;·&nbsp; ${l.origem} &nbsp;·&nbsp; ${fmtD(l.data)}
-      </div>
-      ${l.obs&&l.obs!=='—'?`<div class="lead-card-row">💬 ${l.obs}</div>`:''}
-    </div>`).join(''):'<div style="color:var(--ink3);font-size:.8rem;text-align:center;padding:24px">Nenhum lead encontrado.</div>';
+    <div class="l-card">
+      <div class="lc-top"><div class="lc-nm">${l.nome}</div><select class="s-sel" style="font-size:.7rem" onchange="updL(${i},this.value)">${['quente','morno','frio','vendido','invalido'].map(s=>`<option value="${s}"${l.sts===s?' selected':''}>${SL[s]}</option>`).join('')}</select></div>
+      <div class="lc-row">📱 ${l.tel} · ✉️ ${l.email}</div>
+      <div class="lc-row">${l.tipo==='fixo'?'<span class="tag t-f">Fixo</span>':'<span class="tag t-l">LATAM</span>'} · ${l.ori} · ${fmtD(l.dt)}</div>
+      ${l.obs&&l.obs!=='—'?`<div class="lc-row">💬 ${l.obs}</div>`:''}
+    </div>`).join(''):'<div style="color:var(--ink3);font-size:.78rem;text-align:center;padding:24px">Nenhum lead encontrado.</div>';
 }
 
-function filterLeads(f,el){S.leadFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');rLeads();}
-function updLead(i,v){S.leads[i].status=v;rLeads();}
-function rmLead(i){if(confirm('Remover lead?')){S.leads.splice(i,1);rLeads();}}
-function removeDay(m,i){if(confirm('Remover este dia?')){S.days[m].splice(i,1);render();}}
+function rKanban(){
+  const cols=['urgente','a_fazer','producao','feito'];
+  const counts={urgente:'kc-urg',a_fazer:'kc-fazer',producao:'kc-prod',feito:'kc-feito'};
+  cols.forEach(col=>{
+    const container=S2('kb-'+col);
+    const tasks=S.tasks[col]||[];
+    set(counts[col],tasks.length);
+    if(!tasks.length){container.innerHTML=`<div class="kb-empty">Nenhuma tarefa aqui</div>`;return;}
+    container.innerHTML=tasks.map((t,i)=>`
+      <div class="kb-card" draggable="true" ondragstart="dragStart(event,'${col}',${i})">
+        <div class="kb-card-ttl">${t.ttl}</div>
+        <div class="kb-card-meta">
+          <span class="kb-type ${t.tp==='criativo'?'kb-t-cri':t.tp==='campanha'?'kb-t-camp':t.tp==='roteiro'?'kb-t-rot':'kb-t-urg'}">${TL[t.tp]||t.tp}</span>
+          <button class="kb-card-del" onclick="rmTask('${col}',${i})">✕</button>
+        </div>
+        ${t.det?`<div style="font-size:.7rem;color:var(--ink3);margin-top:6px;line-height:1.4">${t.det}</div>`:''}
+      </div>`).join('');
+  });
+}
 
+// ── KANBAN DRAG ──
+function dragStart(e,col,idx){S.dragCard={col,idx};e.dataTransfer.effectAllowed='move';}
+function dropCard(e,targetCol){
+  if(!S.dragCard)return;
+  const{col,idx}=S.dragCard;
+  if(col===targetCol)return;
+  const card=S.tasks[col].splice(idx,1)[0];
+  S.tasks[targetCol].unshift(card);
+  S.dragCard=null;rKanban();
+}
+
+// ── LEADS ──
+function filterL(f,el){S.lf=f;document.querySelectorAll('.lf-btn').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');rLeads();}
+function updL(i,v){S.leads[i].sts=v;rLeads();}
+function rmL(i){if(confirm('Remover lead?')){S.leads.splice(i,1);rLeads();}}
+function rmDay(m,i){if(confirm('Remover este dia?')){S.days[m].splice(i,1);render();}}
+
+// ── MODALS ──
 function openAddDay(){
-  document.getElementById('d-data').value=new Date().toISOString().slice(0,10);
-  document.getElementById('d-mes').value=S.month;
-  ['d-invest','d-imp','d-cli','d-lea','d-fixo','d-lanc','d-i-fixo','d-i-lanc','d-vendas','d-grp','d-live'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('modal-day').classList.add('open');
+  S2('d-data').value=new Date().toISOString().slice(0,10);
+  S2('d-mes').value=S.month;
+  ['d-inv','d-imp','d-cli','d-lea','d-ctr','d-cpc','d-cpm','d-freq','d-gancho','d-r50','d-r75','d-r95','d-fixo','d-lanc','d-if','d-il','d-vlp','d-ven','d-grp','d-live'].forEach(id=>{const e=S2(id);if(e)e.value='';});
+  openMo('mo-day');
 }
-function openAddLead(){document.getElementById('l-data').value=new Date().toISOString().slice(0,10);document.getElementById('modal-lead').classList.add('open');}
-function openAddCriativo(){document.getElementById('modal-criativo').classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
+function openAddLead(){S2('l-dt').value=new Date().toISOString().slice(0,10);openMo('mo-lead');}
+function openAddCri(){openMo('mo-cri');}
+function openAddTask(col){if(col)S2('tk-col').value=col;openMo('mo-task');}
+function openMo(id){S2(id).classList.add('open');}
+function closeMo(id){S2(id).classList.remove('open');}
 
 function saveDay(){
-  const mes=document.getElementById('d-mes').value;
-  const day={data:document.getElementById('d-data').value,invest:+document.getElementById('d-invest').value||0,imp:+document.getElementById('d-imp').value||0,cli:+document.getElementById('d-cli').value||0,lea:+document.getElementById('d-lea').value||0,fixo:+document.getElementById('d-fixo').value||0,lanc:+document.getElementById('d-lanc').value||0,iF:+document.getElementById('d-i-fixo').value||0,iL:+document.getElementById('d-i-lanc').value||0,vendas:+document.getElementById('d-vendas').value||0,grp:+document.getElementById('d-grp').value||0,live:+document.getElementById('d-live').value||0};
+  const mes=S2('d-mes').value;
+  const g=id=>+S2(id)?.value||0;
+  const day={
+    data:S2('d-data').value,inv:g('d-inv'),imp:g('d-imp'),cli:g('d-cli'),lea:g('d-lea'),
+    ctr:g('d-ctr'),cpc:g('d-cpc'),cpm:g('d-cpm'),freq:g('d-freq'),
+    gancho:g('d-gancho'),r50:g('d-r50'),r75:g('d-r75'),r95:g('d-r95'),
+    fixo:g('d-fixo'),lanc:g('d-lanc'),iF:g('d-if'),iL:g('d-il'),
+    vlp:g('d-vlp'),ven:g('d-ven'),grp:g('d-grp'),live:g('d-live')
+  };
   const idx=S.days[mes].findIndex(d=>d.data===day.data);
   if(idx>=0)S.days[mes][idx]=day;else S.days[mes].push(day);
-  S.month=mes;closeModal('modal-day');render();
+  S.month=mes;closeMo('mo-day');render();
 }
 
 function saveLead(){
-  S.leads.unshift({nome:document.getElementById('l-nome').value||'Sem nome',tel:document.getElementById('l-tel').value||'—',email:document.getElementById('l-email').value||'—',tipo:document.getElementById('l-tipo').value,origem:document.getElementById('l-origem').value,data:document.getElementById('l-data').value,status:document.getElementById('l-status').value,obs:document.getElementById('l-obs').value||'—'});
-  closeModal('modal-lead');rLeads();
+  S.leads.unshift({nome:S2('l-nm').value||'Sem nome',tel:S2('l-tel').value||'—',email:S2('l-em').value||'—',tipo:S2('l-tipo').value,ori:S2('l-ori').value,dt:S2('l-dt').value,sts:S2('l-sts').value,obs:S2('l-obs').value||'—'});
+  closeMo('mo-lead');rLeads();
 }
 
-function saveCriativo(){
-  const leads=+document.getElementById('c-leads').value||0,invest=+document.getElementById('c-invest').value||0,vendas=+document.getElementById('c-vendas').value||0;
-  const cpl=leads>0?Math.round(invest/leads):0,conv=leads>0?((vendas/leads)*100).toFixed(1):0,perf=leads>0?Math.min(Math.round((vendas/leads)*1000),100):0;
-  const status=document.getElementById('c-status').value,tipo=document.getElementById('c-tipo').value;
-  const sc={ativo:'tag-ativo',pausado:'tag-pausado',otimizar:'tag-otimizar'},sl={ativo:'Ativo',pausado:'Pausado',otimizar:'Otimizar'};
-  const pc=perf>=60?'var(--green)':perf>=30?'var(--orange)':'var(--red)';
+function saveCri(){
+  const lea=+S2('c-lea').value||0,inv=+S2('c-inv').value||0,ven=+S2('c-ven').value||0;
+  const cpl=lea>0?Math.round(inv/lea):0,conv=lea>0?((ven/lea)*100).toFixed(1):0;
+  const perf=Math.min(Math.round((lea>0?(ven/lea)*1000:0)),100);
+  const tp=S2('c-tp').value,sts=S2('c-sts').value;
+  const sc={ativo:'t-on',pausado:'t-off',otimizar:'t-opt'};
+  const sl={ativo:'Ativo',pausado:'Pausado',otimizar:'Otimizar'};
+  const pc=perf>=60?'var(--green)':perf>=30?'var(--gold)':'var(--red)';
   const row=document.createElement('tr');
-  row.innerHTML=`<td><strong>${document.getElementById('c-nome').value||'Criativo'}</strong></td><td><span class="tag ${tipo==='fixo'?'tag-fixo':'tag-lanc'}">${tipo==='fixo'?'Fixo':'Lançamento'}</span></td><td>${document.getElementById('c-formato').value}</td><td>${leads}</td><td>${fmtR(invest)}</td><td>${cpl>0?fmtR(cpl):'—'}</td><td>${conv>0?conv+'%':'—'}</td><td><div class="perf-bar"><div class="perf-track"><div class="perf-fill" style="width:${perf}%;background:${pc}"></div></div><span style="font-size:.72rem;font-weight:700;color:${pc}">${perf}%</span></div></td><td><span class="tag ${sc[status]}">${sl[status]}</span></td>`;
-  document.getElementById('criativos-body').prepend(row);closeModal('modal-criativo');
+  row.innerHTML=`<td><strong>${S2('c-nm').value||'Criativo'}</strong></td><td><span class="tag ${tp==='fixo'?'t-f':'t-l'}">${tp==='fixo'?'Fixo':'LATAM'}</span></td><td>${S2('c-fmt').value}</td><td>${lea}</td><td>${fmtR(inv)}</td><td>${cpl>0?fmtR(cpl):'—'}</td><td>${S2('c-ctr').value>0?S2('c-ctr').value+'%':'—'}</td><td>${S2('c-gan').value>0?S2('c-gan').value+'%':'—'}</td><td><div class="pbar"><div class="ptrack"><div class="pfill" style="width:${perf}%;background:${pc}"></div></div><span style="font-size:.7rem;font-weight:700;color:${pc}">${perf}%</span></div></td><td><span class="tag ${sc[sts]}">${sl[sts]}</span></td>`;
+  S2('cri-body').prepend(row);closeMo('mo-cri');
 }
 
-function handleDrop(e){e.preventDefault();e.currentTarget.classList.remove('dragover');if(e.dataTransfer.files[0])processCSV(e.dataTransfer.files[0]);}
+function saveTask(){
+  const ttl=S2('tk-ttl').value.trim();if(!ttl)return;
+  const col=S2('tk-col').value,tp=S2('tk-tp').value,det=S2('tk-det').value.trim();
+  S.tasks[col].unshift({id:Date.now(),ttl,tp,det});
+  S2('tk-ttl').value='';S2('tk-det').value='';
+  closeMo('mo-task');rKanban();
+}
+
+function rmTask(col,i){S.tasks[col].splice(i,1);rKanban();}
+
+// ── CSV ──
+function dropCSV(e){e.preventDefault();e.currentTarget.classList.remove('dov');if(e.dataTransfer.files[0])processCSV(e.dataTransfer.files[0]);}
 function handleCSV(input){if(input.files[0])processCSV(input.files[0]);}
 function processCSV(file){
   const reader=new FileReader();
@@ -944,14 +1028,14 @@ function processCSV(file){
       if(cols.length<5){skipped++;continue;}
       let iso=cols[0];
       if(/\d{2}\/\d{2}\/\d{4}/.test(iso)){const[d,m,y]=iso.split('/');iso=`${y}-${m}-${d}`;}
-      const tipo=(cols[5]||'').toLowerCase().includes('lan')?'lanc':'fixo';
+      const tp=(cols[5]||'').toLowerCase().includes('lat')?'lanc':'fixo';
       const inv=parseFloat((cols[1]||'').replace(',','.'))||0,lea=parseFloat(cols[4])||0;
-      const day={data:iso,invest:inv,imp:parseFloat(cols[2])||0,cli:parseFloat(cols[3])||0,lea,fixo:tipo==='fixo'?lea:0,lanc:tipo==='lanc'?lea:0,iF:tipo==='fixo'?inv:0,iL:tipo==='lanc'?inv:0,vendas:parseFloat(cols[6])||0};
+      const day={data:iso,inv,imp:parseFloat(cols[2])||0,cli:parseFloat(cols[3])||0,lea,fixo:tp==='fixo'?lea:0,lanc:tp==='lanc'?lea:0,iF:tp==='fixo'?inv:0,iL:tp==='lanc'?inv:0,ven:parseFloat(cols[6])||0,ctr:0,cpc:0,cpm:0,freq:0,gancho:0,r50:0,r75:0,r95:0,vlp:0,grp:0,live:0};
       const idx=S.days[S.month].findIndex(d=>d.data===day.data);
       if(idx>=0)S.days[S.month][idx]=day;else S.days[S.month].push(day);
       parsed++;
     }
-    document.getElementById('csv-status').textContent=`✅ ${parsed} dias importados!${skipped>0?` (${skipped} linhas ignoradas)`:''}`;
+    S2('csv-ok').textContent=`✅ ${parsed} dias importados!${skipped>0?` (${skipped} ignoradas)`:''}`;
     render();
   };
   reader.readAsText(file);
@@ -959,13 +1043,14 @@ function processCSV(file){
 
 function exportLeads(){
   const h='Nome,Telefone,Email,Tipo,Origem,Data,Status,Observações';
-  const rows=S.leads.map(l=>`"${l.nome}","${l.tel}","${l.email}","${l.tipo}","${l.origem}","${l.data}","${l.status}","${l.obs}"`);
+  const rows=S.leads.map(l=>`"${l.nome}","${l.tel}","${l.email}","${l.tipo}","${l.ori}","${l.dt}","${l.sts}","${l.obs}"`);
   const blob=new Blob([[h,...rows].join('\n')],{type:'text/csv'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='leads.csv';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='leads-karen.csv';a.click();
 }
 
+// ── INIT ──
 render();
-document.getElementById('month-label').textContent=MN[S.month];
+document.getElementById('m-lbl').textContent=MN[S.month];
 </script>
 </body>
 </html>
